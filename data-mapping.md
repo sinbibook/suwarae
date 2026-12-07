@@ -538,7 +538,7 @@ Room Preview(미리보기) 카드는 그룹과 무관하게 **항상 전체 객�
 | 2   | `.sub_cate_wrap .sld_list_lnb` | 시설 탭 (현재 시설 `.on`)               | `property.facilities[]`                |
 | 3   | `.sub_title`                   | 영문 시설명 / 한 줄 설명                | `hero.title` / `hero.description`      |
 | 4   | `.special_bnr` 1               | 원형 사진(왼쪽) + `Information`(오른쪽) | `about`                                |
-| 5   | `.special_bnr` 2               | `Notice`(왼쪽) + 원형 사진 2장(오른쪽)  | `experience.additionalInfos[0]`        |
+| 5   | `.special_bnr` 2               | 원형 사진 2장 (Notice 글 칸 삭제)       | `about.images[1~2]`                    |
 
 | `data-*`                     | 소스                                        | 폴백                                                             |
 | ---------------------------- | ------------------------------------------- | ---------------------------------------------------------------- |
@@ -547,11 +547,9 @@ Room Preview(미리보기) 카드는 그룹과 무관하게 **항상 전체 객�
 | `data-facility-title`        | `hero.title`                                | `facilities[i].nameEn` → `name`                                  |
 | `data-facility-subtitle`     | `hero.description`                          | 없음 (비면 줄째 숨김)                                            |
 | `data-facility-info-title`   | `about.title`                               | `Information`                                                    |
-| `data-facility-info-text`    | `about.description`                         | `facilities[i].description`                                      |
+| `data-facility-info-text`    | 설명(`about.description` → `facilities[i].description`) + 한 줄 + 이용안내(`usageGuide`, 블록정보) | 같은 글이면 한 번만 |
 | `data-facility-main-image`   | `about.images[0]`                           | `special_gallery:0` 마커 → 시설 사진 첫 장                       |
-| `data-facility-notice-title` | `experience.additionalInfos[0].title`       | `Notice`                                                         |
-| `data-facility-notice-text`  | `experience.additionalInfos[0].description` | `facilities[i].usageGuide`                                       |
-| `data-facility-sub-images`   | `about.images[1~2]`                         | `special_gallery:1~2` 마커 → 시설 사진 2·3번째 → placeholder 2칸 |
+| `data-facility-sub-images`   | `about.images[1~2]`                         | `special_gallery:1~2` 마커 → 시설 사진 2·3번째 (없으면 블록 숨김) |
 
 ⚠️ **`.special_bnr` 두 블록은 좌우 반전이다.** `+ .special_bnr` 선택자로 갈린다 —
 1번은 사진(43.4%) 왼쪽 + 글 오른쪽, 2번은 글 왼쪽 + 사진 2장(49.6%) 오른쪽.
@@ -563,7 +561,8 @@ Room Preview(미리보기) 카드는 그룹과 무관하게 **항상 전체 객�
 
 ⚠️ **제목은 영문 시설명이다**(`Pet Playground`). 한글 시설명(`반려견운동장`)은 탭·헤더 메뉴에 있다.
 
-⚠️ **Notice 본문이 비면 두 번째 블록째 숨긴다** — 사진 2장만 남은 빈 글 칸이 생긴다.
+⚠️ **Notice 글 칸은 없앴다**(2026-12-07 강릉 수와래 요청). 시설 블록정보(`usageGuide`)는 Information 본문에
+시설 설명과 함께 싣고(설명 먼저 · 같은 글이면 한 번만), 두 번째 블록은 원형 사진 2장만 남는다. 사진이 없으면 두 번째 블록째 숨긴다.
 
 ⚠️ **두 번째 블록 사진은 첫 블록이 쓴 장을 뺀 다음 2장이다.** 같은 사진이 한 화면에
 두 번 나오지 않게 한다.
@@ -571,9 +570,6 @@ Room Preview(미리보기) 카드는 그룹과 무관하게 **항상 전체 객�
 ⚠️ **본문 3칸(큰 원 1 + 작은 원 2)은 원본이 고른 컷이다**(시설 사진 순서와 무관).
 크롤러가 시설 사진 **사본**에 `special_gallery:N` 마커를 남긴다 → `about.images` 다음 순위.
 마커 사본(`special_gallery` · `special_card`)은 히어로 슬라이드에서 빠진다.
-
-⚠️ **크롤 결과에는 Notice 본문이 없다.** 어드민 시설 모양(`{ name, description, images }`)에
-자리가 없고, 두 원본 모두 시설마다 같은 장식 문장이다. 업주가 `usageGuide` 를 넣으면 블록이 선다.
 
 ⚠️ **`facilities[]` 가 비면 `404.html` 로 보낸다.** 헤더 SPECIAL 대메뉴도
 `header-footer-mapper.mapSpecialMenu` 가 같은 기준으로 숨긴다(확인함).
@@ -915,7 +911,7 @@ mask 미지원 브라우저에서는 `background-color: currentColor` 가 **색 
 | `main`              | `hero` + `about[0]`(펜션소개 1문단) + `about[1]`(2문단)                               |
 | `layoutMap`         | `hero`(Rooms Preview) + `about`(Room Layout)                                          |
 | `room[]`            | 10실 각각 `hero`(객실명 + 전체 사진) + `gallery`                                      |
-| `facility[]`        | 8개 각각 `hero`(영문명) + `about`(Information) + `experience.additionalInfos`(Notice) |
+| `facility[]`        | 8개 각각 `hero`(영문명) + `about`(Information) (`experience.additionalInfos` 는 안 씀) |
 | `reservation`       | `hero` + `about`(이용안내 전문)                                                       |
 | `nearbyAttractions` | `hero` + `about[]` 6곳 (`enabled:true` 로 켰다)                                       |
 | `directions`        | `hero` + `notice`(자가용/대중교통/주차/픽업)                                          |

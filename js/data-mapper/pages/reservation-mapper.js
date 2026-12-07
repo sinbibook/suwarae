@@ -93,7 +93,10 @@
   // ⚠️ 본문이 비면 제목만 남으므로 블록째 숨긴다.
   ReservationMapper.prototype.mapInfo = function () {
     var about = this.getSection().about || {};
-    var text = this.firstText(about.description, this.getProperty().usageGuide);
+    var text = this.firstText(
+      about.description,
+      this.stripChannelBlocks(this.getProperty().usageGuide)
+    );
 
     document.querySelectorAll('[data-reservation-info-section]').forEach(function (el) {
       el.style.display = text ? '' : 'none';

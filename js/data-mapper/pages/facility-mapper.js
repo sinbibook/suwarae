@@ -17,7 +17,7 @@
   //   facilities[i].images      → 히어로 슬라이드 / 본문 사진
   //   pages.facility[i].hero    → `.sub_title` (영문 시설명 / 한 줄 설명)
   //   pages.facility[i].about   → 첫 번째 `.special_bnr` (Information)
-  //   ...experience.additionalInfos[0] → 두 번째 `.special_bnr` (Notice)
+  //   ...about.images[1~2] → 두 번째 `.special_bnr` (원형 사진 2장, Notice 글 칸 없음)
   FacilityMapper.prototype.mapPage = function () {
     var facility = this.getCurrentFacility();
 
@@ -195,7 +195,11 @@
 
   // MAPPER: about → 첫 번째 `.special_bnr` (Information)
   //
-  // 본문은 `about.description` 1순위, 없으면 `facilities[i].description`.
+  // 본문 = 시설 설명 + 한 줄 띄고 + 시설 이용안내(블록정보 값, `facilities[i].usageGuide`).
+  //   설명은 `about.description`(컨텐츠설정) 1순위, 없으면 `facilities[i].description`.
+  // ⚠️ 2026-12-07 이력: 수와래 요청으로 블록정보(usageGuide)만 보여주게 했다가(3ad1975),
+  //    같은 날 「시설설명 + 이용안내 함께」 요청으로 A · B · H · I · J · KIDS1 과 같은 방식으로 바꿨다.
+  // ⚠️ 설명과 이용안내가 같은 글이거나 한쪽이 다른 쪽을 품으면(수와래 애견동반) 한 번만 보여준다.
   // 사진은 `about.images[0]`.
   FacilityMapper.prototype.mapInfo = function (facility) {
     var self = this;
@@ -204,7 +208,10 @@
     this.setCopySlot('[data-facility-info-title]', this.firstText(about.title, 'Information'));
     this.setCopySlot(
       '[data-facility-info-text]',
-      this.firstText(about.description, facility.description),
+      this.joinBodyGuide(
+        this.firstText(about.description, facility.description),
+        this.cleanText(facility.usageGuide)
+      ),
       true
     );
 
@@ -216,42 +223,44 @@
     });
   };
 
-  // MAPPER: experience.additionalInfos[0] → 두 번째 `.special_bnr` (Notice)
+  // 설명 + 이용안내 잇기 — 같은 글(공백 차이 무시)이거나 한쪽이 다른 쪽을 품으면 긴 쪽 하나만.
+  FacilityMapper.prototype.joinBodyGuide = function (body, guide) {
+    body = body || '';
+    guide = guide || '';
+    if (!body || !guide) return body || guide;
+    var norm = function (v) {
+      return String(v).replace(/\s+/g, '');
+    };
+    var b = norm(body);
+    var g = norm(guide);
+    if (b.indexOf(g) !== -1) return body;
+    if (g.indexOf(b) !== -1) return guide;
+    return body + '\n\n' + guide;
+  };
+
+  // MAPPER: 두 번째 `.special_bnr` — 원형 사진 2장만 (Notice 글 칸은 2026-12-07 삭제)
   //
-  // 본문은 `additionalInfos[0].description` 1순위, 없으면 `facilities[i].usageGuide`.
-  // ⚠️ 본문이 비면 블록째 숨긴다 — 사진 2장만 남은 빈 글 칸이 생긴다.
+  // ⚠️ 사진이 한 장도 없으면 블록째 숨긴다 — 빈 원 2개만 남지 않게.
   // ⚠️ 사진은 첫 블록이 쓴 장을 빼고 이어서 2장 집는다(같은 사진이 두 번 나오지 않게).
   FacilityMapper.prototype.mapNotice = function (facility) {
     var self = this;
-    var section = this.getSection(facility);
-    var experience = section.experience || {};
-    var notice = (experience.additionalInfos || [])[0] || {};
-
-    var title = this.firstText(notice.title, 'Notice');
-    var text = this.firstText(notice.description, facility.usageGuide);
-
-    document.querySelectorAll('[data-facility-notice-section]').forEach(function (el) {
-      el.style.display = text ? '' : 'none';
-    });
-
-    this.setCopySlot('[data-facility-notice-title]', text ? title : '');
-    this.setCopySlot('[data-facility-notice-text]', text, true);
-    if (!text) return;
 
     // 큰 원([0]) 다음 2장. `about.images` 가 원본 선택 순서를 그대로 담고 있다.
     var picks = this.bodyImages(facility).slice(1, 1 + SUB_IMAGE_COUNT);
+
+    document.querySelectorAll('[data-facility-notice-section]').forEach(function (el) {
+      el.style.display = picks.length ? '' : 'none';
+    });
 
     var list = document.querySelector('[data-facility-sub-images]');
     if (!list) return;
     list.innerHTML = '';
 
-    // 한 장도 없으면 placeholder 2칸을 세워 매핑 위치를 보여 준다
-    var count = picks.length || SUB_IMAGE_COUNT;
-    for (var i = 0; i < count; i++) {
+    picks.forEach(function (pick) {
       var li = document.createElement('li');
-      self.setBackground(li, picks[i] && picks[i].url, '시설 이미지');
+      self.setBackground(li, pick.url, '시설 이미지');
       list.appendChild(li);
-    }
+    });
   };
 
   document.addEventListener('DOMContentLoaded', function () {
