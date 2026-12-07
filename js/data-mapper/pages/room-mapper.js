@@ -173,10 +173,18 @@
     this.setCopySlot('[data-room-max-occupancy]', max ? String(max) : '');
 
     // 평형 — 원본 표기는 `90.00평` 이다
-    var pyeong = room && room.sizePyeong;
+    // ⚠️ 배포 데이터(rooms[])에는 `sizePyeong` 이 오지 않고 `size`(㎡)만 온다 — 다른 템플릿이
+    //    「sizePyeong 미전송 대비」로 ㎡ 를 환산하는 이유다. PET 만 sizePyeong 을 읽어 평형 칸이
+    //    늘 비었다(강릉 수와래 2026-12-07). 평 값이 있으면 그대로, 없으면 ㎡ ÷ 3.305785.
+    var pyeongNum = null;
+    if (room && room.sizePyeong !== null && room.sizePyeong !== undefined && room.sizePyeong !== '') {
+      pyeongNum = Number(room.sizePyeong);
+    } else if (room && Number(room.size)) {
+      pyeongNum = Number(room.size) / 3.305785;
+    }
     this.setCopySlot(
       '[data-room-size]',
-      pyeong || pyeong === 0 ? Number(pyeong).toFixed(2) + '평' : ''
+      pyeongNum !== null && !isNaN(pyeongNum) ? pyeongNum.toFixed(2) + '평' : ''
     );
 
     // 집기품목 — 없으면 `집기품목 :` 만 남는 빈 줄이 되므로 `<li>` 째 숨긴다
