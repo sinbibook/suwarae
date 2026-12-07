@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>강릉 수와래 애견 동반 펜션</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="강릉 수와래 애견 동반 펜션" />
+  <meta property="og:description" content="강릉 사천해변  인근 애견 동반 필수! 펜션 수와래입니다. 경포대가 가깝고 반려견을 위한 애견 운동장이 있어 즐거운 시간을 보낼 수 있습니다." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/03/23/UmTwrQ9I0xEn.jpg" />
+  <meta property="og:url" content="https://suwarae.kr" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="강릉 수와래 애견 동반 펜션" />
+  <meta name="twitter:description" content="강릉 사천해변  인근 애견 동반 필수! 펜션 수와래입니다. 경포대가 가깝고 반려견을 위한 애견 운동장이 있어 즐거운 시간을 보낼 수 있습니다." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/03/23/UmTwrQ9I0xEn.jpg" />
+  <meta name="naver-site-verification" content="c38d3d92ef1ae5b6f2b3339d3abb776294e97c26" />
+  <meta name="google-site-verification" content="4R6rG4ORcyaURubNbnGgt_G1nXAh5dYqXMISYz7PGx8" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div id="wrap">
+      <div id="header-wrap"></div>
+
+      <div id="container">
+        <!-- 원본 `room.html` **목록**(메뉴 이름 「미리보기」)이다.
+             `room.html?room_id=` 상세는 `room.html` 이 받는다.
+
+             ⚠️ 이름은 layout-map 이지만 원본에서 이 페이지의 본론은 **배치도 한 장**이다
+                (`.room_bnr > img`). 그 위로 객실 탭, 아래로 객실 카드 슬라이더가 붙는다. -->
+        <section id="content" class="sub2_1 sub_room">
+          <!-- ── 히어로 ──────────────────────────────────────
+               ⚠️ **슬라이더가 아니다.** 원본은 `.visual_box` 에 배경 한 장을 인라인으로 박는다.
+                  main.html 과 달리 `.swiper-container` 도 `.arw` 도 없다 — 초기화하지 말 것. -->
+          <div class="sub_wide_visual visual">
+            <!-- prettier-ignore -->
+            <div class="ico" style="background:url('images/common/ico_room_pet2.png') no-repeat 50%;background-size:auto 100%;"></div>
+            <!-- data-* : data-layoutmap-hero-bg (hero.images[0] → 배경) -->
+            <div class="visual_box" data-layoutmap-hero-bg>
+              <div class="visual_txt">
+                <strong data-layoutmap-hero-title></strong>
+                <p data-layoutmap-hero-description></p>
+              </div>
+            </div>
+          </div>
+          <!--// sub_wide_visual -->
+
+          <div class="sub_cont">
+            <!-- ── 객실 탭 ───────────────────────────────────
+                 첫 칸(`RoomPreview`)은 이 페이지 자신이라 정적으로 두고, 그 뒤에 객실을 만든다.
+                 ⚠️ `.sld_list_lnb` 가 Swiper 컨테이너고 `ul` 이 `.swiper-wrapper` 다
+                    (`slidesPerView:'auto'`). 탭이 화면 폭을 넘으면 좌우로 민다. -->
+            <div class="sub_cate_wrap">
+              <div class="sld_list_lnb">
+                <!-- data-* : data-room-tabs (customFields.roomtypes[] 동적 생성) -->
+                <ul class="swiper-wrapper" data-room-tabs>
+                  <li class="swiper-slide on">
+                    <a href="./layout-map.html">RoomPreview</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- ── 배치도 제목 ───────────────────────────────
+                 data-* : pages.layoutMap.sections[0].about.title / description -->
+            <div class="sub_title">
+              <h3>
+                <span data-layoutmap-title></span>
+                <!-- prettier-ignore -->
+                <div class="ico01" style="background:url('images/common/ico_title02.png') no-repeat 100% 100%;background-size:cover;"></div>
+              </h3>
+              <p class="sub_txt" data-layoutmap-description></p>
+            </div>
+
+            <!-- ── 배치도 이미지 ─────────────────────────────
+                 data-* : data-layoutmap-images (about.images[isSelected] → <img>)
+                 ⚠️ 비어도 영역을 숨기지 않는다. 배치도는 이 페이지의 본론이라
+                    없으면 placeholder 를 세워 매핑 위치를 보여 준다. -->
+            <div class="room_bnr inner" data-layoutmap-images></div>
+
+            <!-- ── 객실 카드 슬라이더 (index `.main_room` 과 같은 마크업) ──
+                 ⚠️ 제목 2줄은 원본 장식 문구라 하드코딩이다. `pages.layoutMap` 에는
+                    이 자리를 받을 블록이 없다(hero + about 둘뿐). -->
+            <!-- prettier-ignore -->
+            <div class="main_room" style="background:url('images/common/room_bg.png') no-repeat 100% 28%;">
+              <div class="ico_wrap">
+                <!-- prettier-ignore -->
+                <div class="ico01" style="background:url('images/common/ico_room_pet.png') no-repeat 50%;background-size:auto 100%;"></div>
+                <!-- prettier-ignore -->
+                <div class="ico02" style="background:url('images/common/ico_room_star.png') no-repeat 50%;background-size:auto 100%;"></div>
+                <!-- prettier-ignore -->
+                <div class="ico03" style="background:url('images/common/ico_room_pet2.png') no-repeat 50%;background-size:auto 100%;"></div>
+              </div>
+              <div class="title_box">
+                <h3>
+                  Room <br />Preview
+                  <!-- prettier-ignore -->
+                  <div class="ico01" style="background:url('images/common/ico_heart.png') no-repeat 100% 100%;background-size:cover;"></div>
+                  <!-- prettier-ignore -->
+                  <div class="ico02" style="background:url('images/common/ico_heart2.png') no-repeat 100% 100%;background-size:cover;"></div>
+                </h3>
+                <p class="sub_txt">
+                  Enjoy a peaceful rest at the pension filled with the precious happiness of our
+                  family.
+                </p>
+              </div>
+              <div class="swiper-container">
+                <div class="arw">
+                  <!-- prettier-ignore -->
+                  <div class="swiper-arw swiper-button-prev" style="background:url('images/common/ico_sld_prev.png') no-repeat 50%;background-size:auto 100%;"></div>
+                  <!-- prettier-ignore -->
+                  <div class="swiper-arw swiper-button-next" style="background:url('images/common/ico_sld_next.png') no-repeat 50%;background-size:auto 100%;"></div>
+                </div>
+                <!-- data-* : data-layoutmap-room-slides (customFields.roomtypes[] → 카드) -->
+                <div class="swiper-wrapper" data-layoutmap-room-slides></div>
+                <div class="swiper-paging swiper-pagination"></div>
+              </div>
+            </div>
+            <!--// main_room -->
+          </div>
+          <!--// sub_cont -->
+        </section>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/layout-map-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/layout-map.js"></script>
+  </body>
+</html>

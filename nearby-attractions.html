@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>강릉 수와래 애견 동반 펜션</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="강릉 수와래 애견 동반 펜션" />
+  <meta property="og:description" content="강릉 사천해변  인근 애견 동반 필수! 펜션 수와래입니다. 경포대가 가깝고 반려견을 위한 애견 운동장이 있어 즐거운 시간을 보낼 수 있습니다." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/03/23/UmTwrQ9I0xEn.jpg" />
+  <meta property="og:url" content="https://suwarae.kr" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="강릉 수와래 애견 동반 펜션" />
+  <meta name="twitter:description" content="강릉 사천해변  인근 애견 동반 필수! 펜션 수와래입니다. 경포대가 가깝고 반려견을 위한 애견 운동장이 있어 즐거운 시간을 보낼 수 있습니다." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/03/23/UmTwrQ9I0xEn.jpg" />
+  <meta name="naver-site-verification" content="c38d3d92ef1ae5b6f2b3339d3abb776294e97c26" />
+  <meta name="google-site-verification" content="4R6rG4ORcyaURubNbnGgt_G1nXAh5dYqXMISYz7PGx8" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div id="wrap">
+      <div id="header-wrap"></div>
+
+      <div id="container">
+        <!-- 원본 `travel.html`(주변여행지)이다. -->
+        <section id="content" class="sub5_1 sub_travel">
+          <!-- ── 히어로 ── 배경 한 장(슬라이더 아님) -->
+          <div class="sub_wide_visual visual">
+            <!-- prettier-ignore -->
+            <div class="ico" style="background:url('images/common/ico_travel_pet.png') no-repeat 50%;background-size:auto 100%;"></div>
+            <!-- data-* : data-travel-hero-bg (hero.images[0] → 배경) -->
+            <div class="visual_box" data-travel-hero-bg>
+              <div class="visual_txt">
+                <strong data-travel-hero-title></strong>
+                <p data-travel-hero-description></p>
+              </div>
+            </div>
+          </div>
+          <!--// sub_wide_visual -->
+
+          <div class="sub_cont">
+            <div class="sub_title">
+              <h3>
+                <span data-travel-title></span>
+                <!-- prettier-ignore -->
+                <div class="ico01" style="background:url('images/common/ico_title02.png') no-repeat 100% 100%;background-size:cover;"></div>
+              </h3>
+              <p class="sub_txt" data-travel-subtitle></p>
+            </div>
+
+            <!-- ── 여행지 목록 ───────────────────────────────
+                 ⚠️ `li` 는 flex 이고 **짝수 항목은 `row-reverse`** 라 사진이 오른쪽으로 간다.
+                 ⚠️ 번호(`01.`)는 `h4:before` 의 CSS counter 다 — 마크업에 넣지 말 것.
+                 ⚠️ 뒤에 깔리는 `.bg` 장식은 홀/짝이 다른 이미지다
+                    (홀 `special_img_bg` / 짝 `travel_img_bg`). 매퍼가 번갈아 넣는다. -->
+            <div class="travel_list inner">
+              <!-- prettier-ignore -->
+              <div class="ico01" style="background:url('images/common/ico_travel_flower.png') no-repeat 100% 100%;background-size:cover;"></div>
+              <!-- prettier-ignore -->
+              <div class="ico02" style="background:url('images/common/ico_travel_pet02.png') no-repeat 100% 100%;background-size:cover;"></div>
+              <!-- data-* : data-travel-list (about[] → li) -->
+              <ul data-travel-list></ul>
+            </div>
+          </div>
+          <!--// sub_cont -->
+        </section>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/nearby-attractions-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/nearby-attractions.js"></script>
+  </body>
+</html>

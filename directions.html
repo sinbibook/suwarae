@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>강릉 수와래 애견 동반 펜션 - 오시는길</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="강릉 수와래 애견 동반 펜션 - 오시는길" />
+  <meta property="og:description" content="강릉 사천해변  인근 애견 동반 필수! 펜션 수와래입니다. 경포대가 가깝고 반려견을 위한 애견 운동장이 있어 즐거운 시간을 보낼 수 있습니다." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/03/23/UmTwrQ9I0xEn.jpg" />
+  <meta property="og:url" content="https://suwarae.kr" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="강릉 수와래 애견 동반 펜션 - 오시는길" />
+  <meta name="twitter:description" content="강릉 사천해변  인근 애견 동반 필수! 펜션 수와래입니다. 경포대가 가깝고 반려견을 위한 애견 운동장이 있어 즐거운 시간을 보낼 수 있습니다." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/03/23/UmTwrQ9I0xEn.jpg" />
+  <meta name="naver-site-verification" content="c38d3d92ef1ae5b6f2b3339d3abb776294e97c26" />
+  <meta name="google-site-verification" content="4R6rG4ORcyaURubNbnGgt_G1nXAh5dYqXMISYz7PGx8" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div id="wrap">
+      <div id="header-wrap"></div>
+
+      <div id="container">
+        <!-- 원본 `traffic.html`(오시는길)이다.
+             ⚠️ 원본 지도는 다음 「지도 퍼가기」 위젯(`root_daum_roughmap`)이라
+                사이트별 key 가 마크업에 박혀 있다. 템플릿은 숙소 좌표로 그리는
+                Kakao SDK 로 바꿨다(`js/kakao-maps-sdk.js`). -->
+        <section id="content" class="sub6_1 sub_traffic">
+          <!-- ── 히어로 ── 배경 한 장(슬라이더 아님) -->
+          <div class="sub_wide_visual visual">
+            <!-- prettier-ignore -->
+            <div class="ico" style="background:url('images/common/ico_traffic_pet.png') no-repeat 50%;background-size:auto 100%;"></div>
+            <!-- data-* : data-directions-hero-bg (hero.images[0] → 배경) -->
+            <div class="visual_box" data-directions-hero-bg>
+              <div class="visual_txt">
+                <strong data-directions-hero-title></strong>
+                <p data-directions-hero-description></p>
+              </div>
+            </div>
+          </div>
+          <!--// sub_wide_visual -->
+
+          <div class="sub_cont">
+            <div class="sub_title">
+              <h3>
+                <span data-directions-title></span>
+                <!-- prettier-ignore -->
+                <div class="ico01" style="background:url('images/common/ico_title02.png') no-repeat 100% 100%;background-size:cover;"></div>
+              </h3>
+              <p class="sub_txt" data-directions-subtitle></p>
+            </div>
+
+            <div class="map_wrap inner">
+              <div class="map_inner">
+                <!-- property.latitude / longitude → Kakao 지도. 좌표가 없으면 placeholder. -->
+                <div id="kakao-map"></div>
+              </div>
+
+              <!-- ⚠️ 아이콘 3개는 고정 장식이다(주소 / 네비게이션 / 대중교통 순).
+                   줄이 늘거나 줄면 아이콘 짝이 어긋나므로 3줄 고정으로 둔다. -->
+              <ul class="location_info">
+                <li>
+                  <!-- prettier-ignore -->
+                  <span class="ico" style="background-image:url('images/common/ico_location01.png')"></span>
+                  <div class="txt">
+                    <strong>주소</strong>
+                    <p data-directions-address></p>
+                  </div>
+                </li>
+                <li>
+                  <!-- prettier-ignore -->
+                  <span class="ico" style="background-image:url('images/common/ico_location02.png')"></span>
+                  <div class="txt">
+                    <strong>네비게이션 이용시</strong>
+                    <p data-directions-navigation></p>
+                  </div>
+                </li>
+                <li data-directions-transit-row>
+                  <!-- prettier-ignore -->
+                  <span class="ico" style="background-image:url('images/common/ico_location03.png')"></span>
+                  <div class="txt">
+                    <strong data-directions-transit-title></strong>
+                    <p data-directions-transit></p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <!--// sub_cont -->
+        </section>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/kakao-maps-sdk.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/directions-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/directions.js"></script>
+  </body>
+</html>

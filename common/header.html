@@ -1,0 +1,165 @@
+<header id="header" class="header">
+  <!-- 원본은 `.hd_cont` 안에 `.hd_inner` + `.hd_lnb_bg` 를 같이 담는다.
+       `.hd_lnb_bg` 는 PC 서브메뉴가 열릴 때 뒤에 깔리는 반투명 띠라
+       `.hd_inner` 밖·`.hd_cont` 안이어야 높이 계산이 맞는다. -->
+  <div class="hd_cont">
+    <div class="hd_inner">
+      <!-- 햄버거. PC 에서는 숨고(1023px 이하에서 노출) 원본과 같이 좌측에 붙는다. -->
+      <a href="#" class="btn_menu" aria-label="메뉴 열기">
+        <span></span>
+        <span></span>
+        <span></span>
+      </a>
+
+      <!-- 원본 로고는 배경이미지 `<a>` 한 장이다(흰 로고 고정, 스크롤 반전 없음).
+           템플릿은 로고 파일을 고정 저장하지 않으므로
+           이미지 → 숙소명 텍스트 → placeholder 3단 폴백으로 채운다. -->
+      <div class="logo">
+        <a href="./index.html">
+          <img src="data:," alt="" data-logo-image />
+          <span class="logo_text tpl-slot" data-property-name-en></span>
+          <span class="logo_sub" data-property-name></span>
+        </a>
+      </div>
+
+      <!-- ── PC 상단 메뉴 ──────────────────────────────────────
+           원본 대메뉴는 ABOUT / ROOMS / SPECIAL / RESERVE / TRAVEL / LOCATION 6개다.
+           `.depth_box` 는 hover 로 열리고(js/common.js 의 lnb()), 아코디언이 아니다. -->
+      <div class="hd_lnb" id="hd_lnb">
+        <ul>
+          <li class="depth1">
+            <a href="./main.html" class="depth1_a"><span>ABOUT</span></a>
+            <ul class="depth_box">
+              <li><a href="./main.html">펜션소개</a></li>
+            </ul>
+          </li>
+
+          <li class="depth1">
+            <a href="./layout-map.html" class="depth1_a" data-rooms-link><span>ROOMS</span></a>
+            <!-- data-* : data-rooms-submenu (roomtypes[].name → 미리보기 뒤에 동적 생성) -->
+            <ul class="depth_box" data-rooms-submenu>
+              <li><a href="./layout-map.html" data-menu-id="layout-map">미리보기</a></li>
+            </ul>
+          </li>
+
+          <!-- data-* : data-special-menu (facilities[] 가 비면 대메뉴째 숨김) -->
+          <li class="depth1" data-special-menu>
+            <a href="./facility.html" class="depth1_a"><span>SPECIAL</span></a>
+            <!-- data-* : data-special-submenu (property.facilities[].name 동적 생성) -->
+            <ul class="depth_box" data-special-submenu></ul>
+          </li>
+
+          <li class="depth1">
+            <!-- data-* : data-booking-link (property.realtimeBookingId) -->
+            <a href="#!" class="depth1_a" target="_blank" data-booking-link><span>RESERVE</span></a>
+            <ul class="depth_box">
+              <li><a href="#!" target="_blank" data-booking-link>예약하기</a></li>
+              <li><a href="./reservation.html">이용안내</a></li>
+            </ul>
+          </li>
+
+          <!-- data-* : data-travel-menu (nearbyAttractions.enabled=false 면 대메뉴째 숨김) -->
+          <li class="depth1" data-travel-menu>
+            <a href="./nearby-attractions.html" class="depth1_a"><span>TRAVEL</span></a>
+            <ul class="depth_box">
+              <li><a href="./nearby-attractions.html">주변여행지</a></li>
+            </ul>
+          </li>
+
+          <li class="depth1">
+            <a href="./directions.html" class="depth1_a"><span>LOCATION</span></a>
+            <ul class="depth_box">
+              <li><a href="./directions.html">오시는길</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 네이버 · 인스타그램 버튼 (원본 luxjay 헤더에는 없다 — 템플릿 추가분).
+           PC·모바일 겸용 한 벌이다. PC 는 예약 알약 바로 왼쪽, 모바일(≤1023)은 햄버거 바로 오른쪽
+           (style.css `.hd_social`). 네이버 ← homepage.socialLinks.blog / 인스타그램 ← .instagram.
+           기본은 숨김이고 값이 있을 때만 mapSocialLinks() 가 href 를 넣고 보인다. -->
+      <div class="hd_social">
+        <a
+          href="#!"
+          class="btn_naver"
+          target="_blank"
+          rel="noopener"
+          aria-label="네이버"
+          style="display: none"
+          data-homepage-socialLinks-blog
+        >
+          <img src="images/n_logo.png" alt="네이버" />
+        </a>
+        <a
+          href="#!"
+          class="btn_insta"
+          target="_blank"
+          rel="noopener"
+          aria-label="인스타그램"
+          style="display: none"
+          data-homepage-socialLinks-instagram
+        >
+          <img src="images/insta_logo.png" alt="인스타그램" />
+        </a>
+      </div>
+
+      <!-- 실시간예약 버튼. 원본은 `<a>` 두 장을 겹쳐 두고 hover 시 교차 페이드한다.
+           아이콘은 배경이미지라 마크업에 인라인으로 남긴다(원본 방식 그대로).
+
+           ⚠️ **아이콘은 인라인 style 로 넣지 않는다.** 원본은 `<a>` 마다 빨강/흰색 PNG 를
+              따로 물렸지만, 버튼 색을 `--color-secondary` 에 묶으면서 아이콘도 따라가야 해서
+              CSS mask + `currentColor` 로 바꿨다(`styles/style.css` 「예약 버튼 아이콘」).
+              기본은 secondary, hover 는 흰색으로 **한 장의 마스크가 두 상태를 다 처리**한다. -->
+      <div class="btn_reserve">
+        <!-- prettier-ignore -->
+        <a href="#!" target="_blank" data-booking-link>예약<span class="for_pc">하기</span></a>
+        <!-- prettier-ignore -->
+        <a href="#!" target="_blank" data-booking-link class="over">예약<span class="for_pc">하기</span></a>
+      </div>
+    </div>
+    <!--// hd_inner -->
+    <div class="hd_lnb_bg"></div>
+  </div>
+
+  <!-- ── 모바일 사이드 메뉴 ────────────────────────────────
+       원본은 `.depth1`(제목 div) + `.depth_list`(항목 ul) 를 번갈아 늘어놓는 평면 구조다.
+       `<li>` 로 감싸지 않으며 `.depth_list` 는 기본 display:none 이고 제목을 누르면 열린다. -->
+  <div class="aside">
+    <div class="aisde_inner">
+      <div class="aside_box">
+        <div class="depth1">ABOUT</div>
+        <ul class="depth_list">
+          <li><a href="./main.html">펜션소개</a></li>
+        </ul>
+
+        <div class="depth1">ROOMS</div>
+        <!-- data-* : data-rooms-submenu (PC 와 같은 속성 — 매퍼가 querySelectorAll 로 둘 다 채운다) -->
+        <ul class="depth_list" data-rooms-submenu>
+          <li><a href="./layout-map.html" data-menu-id="layout-map">미리보기</a></li>
+        </ul>
+
+        <div class="depth1" data-special-menu>SPECIAL</div>
+        <!-- data-* : data-special-submenu -->
+        <ul class="depth_list" data-special-submenu data-special-menu></ul>
+
+        <div class="depth1">RESERVE</div>
+        <ul class="depth_list">
+          <li><a href="#!" target="_blank" data-booking-link>예약하기</a></li>
+          <li><a href="./reservation.html">이용안내</a></li>
+        </ul>
+
+        <div class="depth1" data-travel-menu>TRAVEL</div>
+        <ul class="depth_list" data-travel-menu>
+          <li><a href="./nearby-attractions.html">주변여행지</a></li>
+        </ul>
+
+        <div class="depth1">LOCATION</div>
+        <ul class="depth_list">
+          <li><a href="./directions.html">오시는길</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!--// aside -->
+</header>

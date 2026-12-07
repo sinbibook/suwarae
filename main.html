@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>강릉 수와래 애견 동반 펜션 - 숙소소개</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="강릉 수와래 애견 동반 펜션 - 숙소소개" />
+  <meta property="og:description" content="강릉 사천해변  인근 애견 동반 필수! 펜션 수와래입니다. 경포대가 가깝고 반려견을 위한 애견 운동장이 있어 즐거운 시간을 보낼 수 있습니다." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/03/23/UmTwrQ9I0xEn.jpg" />
+  <meta property="og:url" content="https://suwarae.kr" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="강릉 수와래 애견 동반 펜션 - 숙소소개" />
+  <meta name="twitter:description" content="강릉 사천해변  인근 애견 동반 필수! 펜션 수와래입니다. 경포대가 가깝고 반려견을 위한 애견 운동장이 있어 즐거운 시간을 보낼 수 있습니다." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/03/23/UmTwrQ9I0xEn.jpg" />
+  <meta name="naver-site-verification" content="c38d3d92ef1ae5b6f2b3339d3abb776294e97c26" />
+  <meta name="google-site-verification" content="4R6rG4ORcyaURubNbnGgt_G1nXAh5dYqXMISYz7PGx8" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div id="wrap">
+      <div id="header-wrap"></div>
+
+      <div id="container">
+        <!-- 원본 `about.html`(펜션소개) + `view.html`(외경보기) **합본**이다.
+             템플릿 페이지 파일명이 9개로 고정이라 외경 전용 슬롯이 없어서 한 장에 합쳤고,
+             메뉴 이름은 「펜션소개」 하나만 남겼다.
+
+             원본 대비 바뀐 점
+             - 히어로 사진은 `view.html`(외경 슬라이더), 문구는 `about.html` 것을 쓴다.
+             - 원본 서브 탭(`.sub_cate_wrap` — 펜션소개 / 외경보기)은 뺐다. 한 장이 됐으므로
+               탭이 자기 자신 둘로 갈리는 꼴이 된다.
+             - `.about_bnr` 는 원본이 한 덩어리(dt/dd 2쌍 + 사진 4장)지만, 템플릿은
+               「제목 + 본문 + 사진」 한 블록으로 보고 `pages.main.about[]` 만큼 반복한다. -->
+        <section id="content" class="sub1_1 sub_about">
+          <!-- ── 히어로 (원본 view.html) ─────────────────────
+               ⚠️ `.sub_wide_visual.visual` 이라 메인 히어로 CSS 를 그대로 쓰고 높이만 800px 로
+                  덮어쓴다. 원본 about.html 은 슬라이더 없이 배경 한 장이지만, 외경 사진을
+                  쓰기로 했으므로 view.html 쪽 스와이퍼 구조를 가져왔다. -->
+          <div class="sub_wide_visual visual">
+            <!-- prettier-ignore -->
+            <div class="ico" style="background:url('images/common/ico_about_pet.png') no-repeat 50%;background-size:auto 100%;"></div>
+            <div class="visual_box">
+              <!-- 원본 about.html 의 히어로 문구. 원본 장식 문구라 하드코딩한다. -->
+              <div class="visual_txt">
+                <strong>About</strong>
+                <p>사랑하는 반려견을 위해 준비된 특별한 공간에 오신것을 환영합니다.</p>
+              </div>
+              <div class="arw">
+                <!-- prettier-ignore -->
+                <div class="swiper-arw swiper-button-prev" style="background:url('images/common/ico_sld_prev.png') no-repeat 50%;background-size:auto 100%;"></div>
+                <!-- prettier-ignore -->
+                <div class="swiper-arw swiper-button-next" style="background:url('images/common/ico_sld_next.png') no-repeat 50%;background-size:auto 100%;"></div>
+              </div>
+              <div class="swiper-container">
+                <!-- data-* : data-main-hero-slides (hero.images[isSelected] → 배경 div 슬라이드) -->
+                <div class="swiper-wrapper" data-main-hero-slides></div>
+              </div>
+            </div>
+          </div>
+          <!--// sub_wide_visual -->
+
+          <div class="sub_cont">
+            <!-- ── 소개 제목 (원본 about.html `.sub_title`) ──
+                 data-* : pages.main.sections[0].hero.title / description -->
+            <div class="sub_title">
+              <h3>
+                <span data-main-title></span>
+                <!-- prettier-ignore -->
+                <div class="ico01" style="background:url('images/common/ico_title02.png') no-repeat 100% 100%;background-size:cover;"></div>
+              </h3>
+              <p class="sub_txt" data-main-description></p>
+            </div>
+
+            <!-- ── 소개 블록 반복 ─────────────────────────
+                 data-* : data-main-about-list (pages.main.sections[0].about[] 길이만큼
+                 `.about_bnr.inner` 를 생성한다. 블록 하나 = dt(제목) + dd(본문) + 사진 2장) -->
+            <div data-main-about-list></div>
+
+            <!-- ── 외경 제목 (원본 view.html `.sub_title`) ──
+                 원본 장식 문구라 하드코딩한다. -->
+            <div class="sub_title">
+              <h3>
+                Landscape
+                <!-- prettier-ignore -->
+                <div class="ico01" style="background:url('images/common/ico_title02.png') no-repeat 100% 100%;background-size:cover;"></div>
+              </h3>
+              <p class="sub_txt">
+                사랑하는 반려견과 함께하는 여행
+                <br class="for_m" />
+                즐거운 추억을 만들어보세요.
+              </p>
+            </div>
+
+            <!-- ── 외경 사진 4장 (원본 view.html `.view_bnr`) ──
+                 ⚠️ 4칸 고정 레이아웃이다 (`width:calc(25% - 16.5px)` + `li + li {margin-left:22px}`).
+                    `.ico01~03` 은 `position:absolute` 라 `.inner`(position:relative)가 있어야 한다. -->
+            <div class="view_bnr inner">
+              <!-- data-* : data-main-view-list (property.images[0].exterior 앞 4장) -->
+              <ul data-main-view-list></ul>
+              <!-- prettier-ignore -->
+              <div class="ico01" style="background:url('images/common/ico_title01.png') no-repeat 100% 100%;background-size:cover;"></div>
+              <!-- prettier-ignore -->
+              <div class="ico02" style="background:url('images/common/ico_view_flower.png') no-repeat 100% 100%;background-size:cover;"></div>
+              <!-- prettier-ignore -->
+              <div class="ico03" style="background:url('images/common/ico_view_pet.png') no-repeat 100% 100%;background-size:cover;"></div>
+            </div>
+
+            <!-- ── 하단 고정 배너 (index 와 같은 `.main_fixed`) ──
+                 customFields 에 자리가 없어 숙소 외경 사진으로 채운다.
+                 제목은 `{영문 숙소명} Landscape`, 아랫줄은 원본 장식 문구 하드코딩.
+                 ⚠️ 원본에는 view.html 로 가는 `a.link` 덮개가 있지만 이 페이지가 그 내용을
+                    흡수했으므로 자기 자신으로 가는 링크가 되어 뺐다. -->
+            <div class="main_fixed" data-main-banner data-main-banner-bg>
+              <div class="title_box">
+                <h3 data-main-banner-title></h3>
+                <p class="sub_txt">
+                  Enjoy a peaceful rest at the pension filled with the precious happiness of our
+                  family.
+                </p>
+              </div>
+            </div>
+            <!--// main_fixed -->
+          </div>
+          <!--// sub_cont -->
+        </section>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/main-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/main.js"></script>
+  </body>
+</html>

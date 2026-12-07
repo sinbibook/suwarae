@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>강릉 수와래 애견 동반 펜션 - 객실안내</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="강릉 수와래 애견 동반 펜션 - 객실안내" />
+  <meta property="og:description" content="강릉 사천해변  인근 애견 동반 필수! 펜션 수와래입니다. 경포대가 가깝고 반려견을 위한 애견 운동장이 있어 즐거운 시간을 보낼 수 있습니다." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/03/23/UmTwrQ9I0xEn.jpg" />
+  <meta property="og:url" content="https://suwarae.kr" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="강릉 수와래 애견 동반 펜션 - 객실안내" />
+  <meta name="twitter:description" content="강릉 사천해변  인근 애견 동반 필수! 펜션 수와래입니다. 경포대가 가깝고 반려견을 위한 애견 운동장이 있어 즐거운 시간을 보낼 수 있습니다." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/03/23/UmTwrQ9I0xEn.jpg" />
+  <meta name="naver-site-verification" content="c38d3d92ef1ae5b6f2b3339d3abb776294e97c26" />
+  <meta name="google-site-verification" content="4R6rG4ORcyaURubNbnGgt_G1nXAh5dYqXMISYz7PGx8" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div id="wrap">
+      <div id="header-wrap"></div>
+
+      <div id="container">
+        <!-- 원본 `room.html?room_id=` **상세**다. 목록은 `layout-map.html` 이 받는다. -->
+        <section id="content" class="sub2_1 sub_room sub_room_detail">
+          <!-- ── 히어로 ──────────────────────────────────────
+               객실 사진 전체가 도는 슬라이더다. 원본은 `.visual_txt` 를 주석으로 꺼 두었다
+               (객실명은 아래 `.sub_title` 에 다시 나온다) — 그대로 두지 않고 뺐다. -->
+          <div class="sub_wide_visual visual">
+            <!-- prettier-ignore -->
+            <div class="ico" style="background:url('images/common/ico_room_pet01.png') no-repeat 50%;background-size:auto 100%;"></div>
+            <div class="visual_box">
+              <div class="arw">
+                <!-- prettier-ignore -->
+                <div class="swiper-arw swiper-button-prev" style="background:url('images/common/ico_sld_prev.png') no-repeat 50%;background-size:auto 100%;"></div>
+                <!-- prettier-ignore -->
+                <div class="swiper-arw swiper-button-next" style="background:url('images/common/ico_sld_next.png') no-repeat 50%;background-size:auto 100%;"></div>
+              </div>
+              <div class="swiper-container">
+                <!-- data-* : data-room-hero-slides (현재 객실 사진 → 배경 div 슬라이드) -->
+                <div class="swiper-wrapper" data-room-hero-slides></div>
+              </div>
+            </div>
+          </div>
+          <!--// sub_wide_visual -->
+
+          <div class="sub_cont">
+            <!-- ── 객실 탭 ───────────────────────────────────
+                 ⚠️ 현재 객실이 **멤버 2실 이상인 그룹**에 속하면 탭이 그 그룹의 객실들로
+                    펼쳐진다(`base-mapper.getRoomTabItems`). 헤더 메뉴는 그룹명 하나로
+                    접혀 있어 그룹 안 두 번째 객실부터는 이 탭이 유일한 통로다. -->
+            <div class="sub_cate_wrap">
+              <div class="sld_list_lnb">
+                <!-- data-* : data-room-tabs (customFields.roomtypes[] 동적 생성) -->
+                <ul class="swiper-wrapper" data-room-tabs>
+                  <li class="swiper-slide">
+                    <a href="./layout-map.html">RoomPreview</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- ── 객실명 / 구조 ────────────────────────────
+                 ⚠️ 제목은 **객실명**이다. 그룹명이 아니다
+                    (그룹명은 헤더 메뉴·객실 카드에서만 쓴다).
+                 ⚠️ 원본은 `.ico01` 에 `url('')` 빈 배경을 남겨 뒀다 — 뺐다. -->
+            <div class="sub_title">
+              <h3 data-room-name></h3>
+              <p class="sub_txt" data-room-structure></p>
+            </div>
+
+            <!-- ── 객실 사진 배너 (원형 1 + 원형 4) ──────────
+                 ⚠️ 고정 레이아웃이다 — 큰 원 1장 + 작은 원 4장(2×2).
+                    사진이 모자라면 있는 만큼만 만든다. -->
+            <div class="room_bnr inner">
+              <!-- data-* : data-room-banner-main (객실 사진 1장, 큰 원) -->
+              <div class="img" data-room-banner-main></div>
+              <!-- data-* : data-room-banner-list (객실 사진 4장, 작은 원) -->
+              <ul data-room-banner-list></ul>
+              <!-- prettier-ignore -->
+              <div class="ico01" style="background:url('images/common/ico_room_pet02.png') no-repeat 100% 100%;background-size:cover;"></div>
+              <!-- prettier-ignore -->
+              <div class="ico02" style="background:url('images/common/ico_room_flower.png') no-repeat 100% 100%;background-size:cover;"></div>
+            </div>
+
+            <!-- ── 객실 평면도 ──────────────────────────────
+                 ⚠️ luxjay 는 이 블록을 주석으로 꺼 뒀지만 **gioia 는 열어 두었다**
+                    (`room.html?room_id=22989`). gioia 를 기준으로 제목 + 이미지를 함께 둔다.
+                 ⚠️ 평면도가 없으면 **제목까지 통째로 숨긴다**(배치도와 반대다 —
+                    평면도는 부가 정보라 없어도 페이지가 성립한다).
+                 ⚠️ **객실당 한 장만** 둔다. 일반 객실 사진으로 폴백하지 않는다 —
+                    평면도 자리에 인테리어 사진이 들어가면 잘못된 정보다. -->
+            <div data-room-floorplan-section>
+              <div class="sub_title">
+                <h3>
+                  객실 평면도
+                  <!-- prettier-ignore -->
+                  <div class="ico01" style="background:url('images/common/ico_title02.png') no-repeat 100% 100%;background-size:cover;"></div>
+                </h3>
+              </div>
+              <!-- data-* : data-room-floorplan (roomtype_floorplan 계열 카테고리 1장) -->
+              <div class="room_bnr inner" data-room-floorplan></div>
+            </div>
+
+            <!-- ── 요금·이용 정보 표 ─────────────────────────
+                 PC/모바일 두 벌이다. `.for_pc` / `.for_m` 가 640px 에서 갈린다. -->
+            <div class="table_wrap">
+              <div class="table_box inner">
+                <div class="price_table for_pc">
+                  <table class="table_default">
+                    <thead>
+                      <tr>
+                        <th style="width: 20%">객실명</th>
+                        <th style="width: 5%">기준</th>
+                        <th style="width: 5%">최대</th>
+                        <th style="width: 15%">유형</th>
+                        <th style="width: 15%">평형</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-room-name></td>
+                        <td data-room-base-occupancy></td>
+                        <td data-room-max-occupancy></td>
+                        <td data-room-structure></td>
+                        <td data-room-size></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <!-- data-* : data-room-amenities-wrap (없으면 줄째 숨김) -->
+                  <ul class="table_text">
+                    <li data-room-amenities-wrap>
+                      <strong>집기품목</strong>
+                      :
+                      <span data-room-amenities></span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="price_table for_m">
+                  <table class="table_default">
+                    <thead>
+                      <tr>
+                        <th colspan="2">객실명</th>
+                        <th>기준</th>
+                        <th>최대</th>
+                        <th colspan="2">유형</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td colspan="2"><span data-room-name></span></td>
+                        <td data-room-base-occupancy></td>
+                        <td data-room-max-occupancy></td>
+                        <td colspan="2" data-room-structure></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <ul class="table_text">
+                    <li data-room-amenities-wrap>
+                      <strong>집기품목</strong>
+                      :
+                      <span data-room-amenities></span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- 예약 버튼 — `<a>` 두 장을 겹쳐 두고 hover 시 교차 페이드 -->
+                <!-- ⚠️ 아이콘은 인라인 style 로 넣지 않는다 — CSS mask + `currentColor` 가
+                     기본(secondary)/hover(흰색) 두 상태를 모두 처리한다. 헤더 버튼과 같은 규격. -->
+                <!-- ⚠️ 아이콘은 인라인 style 로 넣지 않는다 — CSS mask + `currentColor` 가
+                     기본(secondary)/hover(흰색) 두 상태를 모두 처리한다. 헤더 버튼과 같은 규격. -->
+                <div class="btn_wrap">
+                  <a href="#!" target="_blank" class="btn_reserve" data-booking-link>예약하기</a>
+                  <a href="#!" target="_blank" class="btn_reserve over" data-booking-link>
+                    예약하기
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── 외경 밴드 (index / main 과 같은 `.main_fixed`) ── -->
+            <div class="main_fixed" data-room-banner-section data-room-banner-bg>
+              <a href="./main.html" class="link"></a>
+              <div class="title_box">
+                <h3 data-room-landscape-title></h3>
+                <p class="sub_txt">
+                  Enjoy a peaceful rest at the pension filled with the precious happiness of our
+                  family.
+                </p>
+              </div>
+            </div>
+            <!--// main_fixed -->
+
+            <!-- ── 다른 객실 (index `.main_room` 과 같은 마크업) ── -->
+            <!-- prettier-ignore -->
+            <div class="main_room" style="background:url('images/common/room_bg.png') no-repeat 100% 28%;">
+              <div class="ico_wrap">
+                <!-- prettier-ignore -->
+                <div class="ico01" style="background:url('images/common/ico_room_pet.png') no-repeat 50%;background-size:auto 100%;"></div>
+                <!-- prettier-ignore -->
+                <div class="ico02" style="background:url('images/common/ico_room_star.png') no-repeat 50%;background-size:auto 100%;"></div>
+                <!-- prettier-ignore -->
+                <div class="ico03" style="background:url('images/common/ico_room_pet2.png') no-repeat 50%;background-size:auto 100%;"></div>
+              </div>
+              <div class="title_box">
+                <h3>
+                  Room <br />Preview
+                  <!-- prettier-ignore -->
+                  <div class="ico01" style="background:url('images/common/ico_heart.png') no-repeat 100% 100%;background-size:cover;"></div>
+                  <!-- prettier-ignore -->
+                  <div class="ico02" style="background:url('images/common/ico_heart2.png') no-repeat 100% 100%;background-size:cover;"></div>
+                </h3>
+                <p class="sub_txt">
+                  Enjoy a peaceful rest at the pension filled with the precious happiness of our
+                  family.
+                </p>
+              </div>
+              <div class="swiper-container">
+                <div class="arw">
+                  <!-- prettier-ignore -->
+                  <div class="swiper-arw swiper-button-prev" style="background:url('images/common/ico_sld_prev.png') no-repeat 50%;background-size:auto 100%;"></div>
+                  <!-- prettier-ignore -->
+                  <div class="swiper-arw swiper-button-next" style="background:url('images/common/ico_sld_next.png') no-repeat 50%;background-size:auto 100%;"></div>
+                </div>
+                <!-- data-* : data-room-other-slides (customFields.roomtypes[] → 카드) -->
+                <div class="swiper-wrapper" data-room-other-slides></div>
+                <div class="swiper-paging swiper-pagination"></div>
+              </div>
+            </div>
+            <!--// main_room -->
+          </div>
+          <!--// sub_cont -->
+        </section>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/room-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/room.js"></script>
+  </body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html.tpl-loading body {
+        opacity: 0;
+      }
+      body {
+        opacity: 1;
+        transition: opacity 0.3s ease;
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add('tpl-loading');
+      window.__tplReveal = function () {
+        document.documentElement.classList.remove('tpl-loading');
+      };
+      setTimeout(function () {
+        window.__tplReveal && window.__tplReveal();
+      }, 3000);
+    </script>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta property="og:type" content="website" />
+    <title data-page-title>강릉 수와래 애견 동반 펜션 - 홈</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" type="text/css" href="styles/theme.css" />
+    <link rel="stylesheet" type="text/css" href="styles/reset.css" />
+    <link rel="stylesheet" type="text/css" href="styles/style.css" />
+    <link rel="stylesheet" type="text/css" href="styles/popup.css" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css"
+    />
+    <!-- Open Graph Meta Tags for Social Media -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="강릉 수와래 애견 동반 펜션 - 홈" />
+  <meta property="og:description" content="강릉 사천해변  인근 애견 동반 필수! 펜션 수와래입니다. 경포대가 가깝고 반려견을 위한 애견 운동장이 있어 즐거운 시간을 보낼 수 있습니다." />
+  <meta property="og:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/03/23/UmTwrQ9I0xEn.jpg" />
+  <meta property="og:url" content="https://suwarae.kr" />
+
+  <!-- Twitter Card Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="강릉 수와래 애견 동반 펜션 - 홈" />
+  <meta name="twitter:description" content="강릉 사천해변  인근 애견 동반 필수! 펜션 수와래입니다. 경포대가 가깝고 반려견을 위한 애견 운동장이 있어 즐거운 시간을 보낼 수 있습니다." />
+  <meta name="twitter:image" content="https://bookingplay-media.s3.amazonaws.com/item_images/2026/03/23/UmTwrQ9I0xEn.jpg" />
+  <meta name="naver-site-verification" content="c38d3d92ef1ae5b6f2b3339d3abb776294e97c26" />
+  <meta name="google-site-verification" content="4R6rG4ORcyaURubNbnGgt_G1nXAh5dYqXMISYz7PGx8" />
+</head>
+
+  <body oncontextmenu="return false;" onselectstart="return false" ondragstart="return false;">
+    <div id="wrap">
+      <div id="header-wrap"></div>
+
+      <div id="container">
+        <!-- ── 인트로 영상 밴드 ────────────────────────────
+             원본(suwarae)은 히어로 **위**에 `<video autoplay muted playsinline>` 한 장을
+             통째로 얹는다. `.vimeoWrap` 에는 CSS 규칙이 하나도 없어서
+             `<video width="100%">` 가 그대로 흐르는 밴드다(KIDS1 · KIDS2 · F 와 같은 구조).
+             ⚠️ **히어로가 아니라 `signature` 블록이다** — signature 의 문구는 `.main_room` 이 쓰고
+                영상만 여기로 온다. `mediaType` 이 `'video'` 일 때만 노출한다(image/video 택일).
+             ⚠️ 깜빡임 방지 — 숨긴 채로 시작하고 매퍼가 영상이 있을 때만 연다. -->
+        <!-- data-* : data-index-hero-video-wrap / -video (signature.videos[0], mediaType==='video') -->
+        <div class="vimeoWrap" data-index-hero-video-wrap style="display: none">
+          <video
+            data-index-hero-video
+            width="100%"
+            controls
+            autoplay
+            muted
+            playsinline
+            preload="none"
+          ></video>
+        </div>
+
+        <!-- ── 히어로 ──────────────────────────────────────
+             원본은 풀높이 슬라이드 전환 + 가운데 2줄(영문 제목 / 설명)이다.
+             ⚠️ `.arw`(좌우 큰 화살표)와 `.visual_control`(하단 알약: 작은 화살표 +
+                정지·재생 + `01 / 14` 분수 페이지네이션)은 **둘 다 있다**.
+                `.swiper-container` 밖·`.visual_box` 안에 두는 것이 원본 위치다. -->
+        <div class="main_visual visual">
+          <!-- prettier-ignore -->
+          <div class="ico" style="background:url('images/common/ico_visual_pet.png') no-repeat 50%;background-size:auto 100%;"></div>
+          <div class="visual_box">
+            <div class="visual_txt">
+              <strong data-index-hero-title></strong>
+              <p data-index-hero-description></p>
+            </div>
+            <div class="arw">
+              <!-- prettier-ignore -->
+              <div class="swiper-arw swiper-button-prev" style="background:url('images/common/ico_sld_prev.png') no-repeat 50%;background-size:auto 100%;"></div>
+              <!-- prettier-ignore -->
+              <div class="swiper-arw swiper-button-next" style="background:url('images/common/ico_sld_next.png') no-repeat 50%;background-size:auto 100%;"></div>
+            </div>
+            <div class="visual_control">
+              <!-- prettier-ignore -->
+              <div class="swiper-arw swiper-button-prev" style="background:url('images/common/ico_visual_control01.png') no-repeat 50%;background-size:auto 100%;"></div>
+              <!-- prettier-ignore -->
+              <div class="swiper-arw swiper-button-next" style="background:url('images/common/ico_visual_control02.png') no-repeat 50%;background-size:auto 100%;"></div>
+              <div class="swiper-pause"></div>
+              <div class="swiper-start"></div>
+              <div class="paging swiper-pagination"></div>
+            </div>
+            <div class="swiper-container">
+              <!-- data-* : data-index-hero-slides (hero.images[isSelected] → 배경 div 슬라이드) -->
+              <div class="swiper-wrapper" data-index-hero-slides></div>
+            </div>
+          </div>
+        </div>
+        <!--// main_visual -->
+
+        <section id="content" class="main">
+          <!-- ── 펜션 소개 (About Pension) ────────────────────
+               원본은 원형 사진 4장을 가로로 늘어놓고 홀수 번째만 30px 올린다.
+               `.swiper-container` 클래스가 붙어 있지만 **슬라이더가 아니다** —
+               원본 custom.js 가 잡는 셀렉터는 `.main_about`(1 없음)이라 이 구간에는
+               매칭되지 않는다. CSS 가 inline-block 4열로 배치한다. 초기화 금지. -->
+          <div class="main_about1">
+            <div class="title_box">
+              <h3>
+                <span data-index-about-title></span>
+                <!-- prettier-ignore -->
+                <div class="ico01" style="background:url('images/common/ico_title01.png') no-repeat 100% 100%;background-size:cover;"></div>
+                <!-- prettier-ignore -->
+                <div class="ico02" style="background:url('images/common/ico_title02.png') no-repeat 100% 100%;background-size:cover;"></div>
+              </h3>
+              <p class="sub_txt" data-index-about-description></p>
+            </div>
+            <div class="bnr_li">
+              <div class="inner">
+                <div class="swiper-container">
+                  <!-- data-* : data-index-about-list (essence.images[isSelected] 최대 4장) -->
+                  <ul data-index-about-list></ul>
+                </div>
+              </div>
+              <div class="about_bg">
+                <!-- prettier-ignore -->
+                <div class="for_pc" style="background:url('images/common/room_list_bg.png') no-repeat 50% 94%;"></div>
+              </div>
+            </div>
+          </div>
+          <!--// main_about1 -->
+
+          <!-- ── 객실 미리보기 ───────────────────────────────
+               ⚠️ 1열 슬라이더다. `.swiper-container` 가 화면의 67.8% 를 차지하고
+                  카드 하나가 그 폭을 다 쓴다(사진 오른쪽만 반원). 2열로 바꾸면 깨진다.
+               ⚠️ `.swiper-paging` 은 원본 CSS 에서 display:none 이다. 마크업만 남긴다. -->
+          <!-- prettier-ignore -->
+          <div class="main_room" style="background:url('images/common/room_bg.png') no-repeat 100% 28%;">
+            <div class="ico_wrap">
+              <!-- prettier-ignore -->
+              <div class="ico01" style="background:url('images/common/ico_room_pet.png') no-repeat 50%;background-size:auto 100%;"></div>
+              <!-- prettier-ignore -->
+              <div class="ico02" style="background:url('images/common/ico_room_star.png') no-repeat 50%;background-size:auto 100%;"></div>
+              <!-- ico03 은 원본 CSS 에서 display:none 이다(모바일 분기용 자리) -->
+              <!-- prettier-ignore -->
+              <div class="ico03" style="background:url('images/common/ico_room_pet2.png') no-repeat 50%;background-size:auto 100%;"></div>
+            </div>
+            <div class="title_box">
+              <h3>
+                <span data-index-room-title></span>
+                <!-- prettier-ignore -->
+                <div class="ico01" style="background:url('images/common/ico_heart.png') no-repeat 100% 100%;background-size:cover;"></div>
+                <!-- prettier-ignore -->
+                <div class="ico02" style="background:url('images/common/ico_heart2.png') no-repeat 100% 100%;background-size:cover;"></div>
+              </h3>
+              <p class="sub_txt" data-index-room-description></p>
+            </div>
+            <div class="swiper-container">
+              <div class="arw">
+                <!-- prettier-ignore -->
+                <div class="swiper-arw swiper-button-prev" style="background:url('images/common/ico_sld_prev.png') no-repeat 50%;background-size:auto 100%;"></div>
+                <!-- prettier-ignore -->
+                <div class="swiper-arw swiper-button-next" style="background:url('images/common/ico_sld_next.png') no-repeat 50%;background-size:auto 100%;"></div>
+              </div>
+              <!-- data-* : data-index-room-list (customFields.roomtypes[] → 카드) -->
+              <div class="swiper-wrapper" data-index-room-list></div>
+              <div class="swiper-paging swiper-pagination"></div>
+            </div>
+          </div>
+          <!--// main_room -->
+
+          <!-- ── 외경 밴드 ───────────────────────────────────
+               배경 고정(parallax) 한 장 + 제목 2줄. 원본은 view.html 로 링크한다.
+               우리 템플릿에는 외경 전용 페이지가 없어 소개(main.html)로 보낸다.
+               제목·설명이 둘 다 비면 빈 660px 띠가 되므로 그때만 섹션째 숨긴다. -->
+          <div class="main_fixed" data-index-landscape-section data-index-landscape-bg>
+            <a href="./main.html" class="link"></a>
+            <div class="title_box">
+              <h3 data-index-landscape-title></h3>
+              <p class="sub_txt" data-index-landscape-description></p>
+            </div>
+          </div>
+          <!--// main_fixed -->
+
+          <!-- ── 부대시설 미리보기 ───────────────────────────
+               원형 카드 3장 + 우측 큰 원형 사진 1장.
+               ⚠️ 카드는 `property.facilities[]` 앞 3개만 쓴다(원본도 3칸 고정 레이아웃,
+                  `width:calc(33.3% - 16.666px)`). 시설이 없으면 섹션째 숨긴다. -->
+          <!-- prettier-ignore -->
+          <div class="main_special" data-index-special-section style="background:url('images/common/special_bg.png') no-repeat 0 70px;">
+            <div class="inner">
+              <div class="bnr_li">
+                <div class="title_box">
+                  <h3>
+                    <span data-index-special-title></span>
+                    <!-- prettier-ignore -->
+                    <div class="ico01" style="background:url('images/common/ico_title03.png') no-repeat 100% 100%;background-size:cover;"></div>
+                  </h3>
+                  <p class="sub_txt" data-index-special-description></p>
+                </div>
+                <!-- data-* : data-index-special-list (property.facilities[] 앞 3개) -->
+                <ul data-index-special-list></ul>
+              </div>
+              <div class="bnr">
+                <!-- data-* : data-index-special-image (closing.images[0] → 우측 원형 사진) -->
+                <div class="img_box" data-index-special-image></div>
+                <!-- prettier-ignore -->
+                <div class="ico01" style="background:url('images/common/ico_special_flower.png') no-repeat 100% 100%;background-size:cover;"></div>
+                <!-- prettier-ignore -->
+                <div class="ico02" style="background:url('images/common/ico_special_pet.png') no-repeat 100% 100%;background-size:cover;"></div>
+              </div>
+            </div>
+          </div>
+          <!--// main_special -->
+        </section>
+      </div>
+      <!--// container -->
+
+      <div id="footer-wrap"></div>
+    </div>
+
+    <div id="popup-container"></div>
+
+    <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script src="js/image-helpers.js"></script>
+    <script src="js/preview-handler.js"></script>
+    <script src="js/data-mapper/core/base-mapper.js"></script>
+    <script src="js/data-mapper/pages/header-footer-mapper.js"></script>
+    <script src="js/data-mapper/pages/index-mapper.js"></script>
+    <script src="js/header-footer-loader.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/pages/index.js"></script>
+    <script src="js/popup.js"></script>
+  </body>
+</html>

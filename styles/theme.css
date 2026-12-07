@@ -1,0 +1,11 @@
+/* CDN Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+
+/* CSS Variables */
+:root {
+  --font-ko-main: 'GmarketSans';
+  --font-ko-sub: 'Noto Sans KR';
+  --font-en-main: 'GmarketSans';
+  --color-primary: #f7f9fb;
+  --color-secondary: #85bfc1;
+}

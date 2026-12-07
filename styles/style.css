@@ -1,0 +1,4275 @@
+@charset "UTF-8";
+/* t-template-PET — 원본 luxjay.co.kr(정본) / gioiapoolvilla.co.kr(대조) 이식본.
+   두 사이트는 같은 트립일레븐 스킨이고 마크업이 한 글자도 다르지 않다. 갈리는 것은
+   브랜드 색(luxjay 그린 / gioia 블루)과 데이터뿐이라 그 색만 theme.css 토큰으로 뺐다.
+
+   ⚠️ 이 스킨은 배경·장식 이미지를 전부 HTML 인라인 style 로 박는다.
+      그래서 이 파일에는 url() 이 하나도 없다 — 장식 PNG 는 images/common/ 에 있고
+      마크업에서 참조한다. CSS 에 배경을 옮기지 말 것(원본 대조가 불가능해진다).
+
+   현재 이식 구간: 공통 / 레이아웃 / 상단 / 하단 / 메인(index).
+   서브 페이지 구간은 아직 없다. */
+
+/*** 공통 ***/
+.clear:after {
+  content: '';
+  display: block;
+  clear: both;
+}
+.for_pc {
+  display: inline-block;
+}
+.for_m {
+  display: none;
+}
+
+@media screen and (max-width: 640px) {
+  .for_pc {
+    display: none;
+  }
+  .for_m {
+    display: block;
+  }
+}
+
+/*** 레이아웃 ***/
+#wrap {
+  min-width: 280px;
+  max-width: 1920px;
+  margin: 0 auto;
+  overflow: hidden;
+  letter-spacing: -0.5px;
+  position: relative;
+  background-color: var(--color-primary);
+}
+.inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 6;
+  font-size: 0;
+}
+.body_bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.body_bg .bg {
+  width: 100%;
+  height: 100%;
+}
+
+/* 아이콘 1 */
+@keyframes move1 {
+  0%,
+  100% {
+    transform: rotate(0eg);
+  }
+  50% {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes move1 {
+  0%,
+  100% {
+    -webkit-transform: rotate(0eg);
+  }
+  50% {
+    -webkit-transform: rotate(-5deg);
+  }
+}
+
+/* 아이콘 2 */
+@keyframes move2 {
+  0%,
+  100% {
+    -webkit-transform: translateY(0) rotate(2eg);
+  }
+  50% {
+    -webkit-transform: translateY(-5px) rotate(-4deg);
+  }
+}
+@keyframes move2 {
+  0%,
+  100% {
+    transform: translateY(0) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-4deg);
+  }
+}
+
+/* 아이콘 3 */
+@keyframes move3 {
+  0%,
+  100% {
+    transform: translateY(0) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-6deg);
+  }
+}
+@keyframes move3 {
+  0%,
+  100% {
+    transform: translateY(0) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(-6deg);
+  }
+}
+
+/* 아이콘 4 */
+@keyframes move4 {
+  0%,
+  100% {
+    transform: translate(0px, -10px) rotate(-4eg);
+  }
+  50% {
+    transform: translate(-15px, 10px) rotate(6deg);
+  }
+}
+@keyframes move4 {
+  0%,
+  100% {
+    -webkit-transform: translate(0px, -10px) rotate(4deg);
+  }
+  50% {
+    -webkit-transform: translate(-15px, 10px) rotate(-6deg);
+  }
+}
+
+@media only screen and (max-width: 1380px) {
+  .inner {
+    width: 100%;
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+@media only screen and (max-width: 860px) {
+  .inner {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  /* 아이콘 4 */
+  @keyframes move4 {
+    0%,
+    100% {
+      transform: translate(0px, -5px) rotate(-2eg);
+    }
+    50% {
+      transform: translate(-5px, 5px) rotate(4deg);
+    }
+  }
+  @keyframes move4 {
+    0%,
+    100% {
+      -webkit-transform: translate(0px, -5px) rotate(2deg);
+    }
+    50% {
+      -webkit-transform: translate(-5px, 5px) rotate(-4deg);
+    }
+  }
+}
+@media only screen and (max-width: 640px) {
+  .body_bg .bg {
+    display: none;
+  }
+}
+
+/*** 상단 ***/
+.header,
+.header * {
+  transition: all 0.2s;
+}
+.header {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding: 0;
+  z-index: 10;
+}
+.header .hd_inner {
+  text-align: center;
+  width: calc(100% - 360px);
+  margin: 0 auto;
+  position: relative;
+  padding: 0;
+}
+.header .hd_inner:after {
+  content: '';
+  display: block;
+  clear: both;
+}
+.header .logo {
+  display: inline-block;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(0, -50%);
+  text-align: center;
+  z-index: 9;
+  width: 165px;
+  height: 59px;
+}
+.header .logo a {
+  color: inherit;
+  display: block;
+  font-size: 0;
+  height: 100%;
+}
+.header .hd_lnb {
+  letter-spacing: -1px;
+}
+.header .hd_lnb:after {
+  content: '';
+  display: block;
+  clear: both;
+}
+.header .hd_lnb ul,
+.header .hd_lnb ul .depth1 {
+  display: inline-block;
+  vertical-align: top;
+  font-size: 0;
+}
+.header .hd_lnb ul .depth1 {
+  font-size: 15px;
+  position: relative;
+}
+.header .hd_lnb ul .depth1 .depth1_a {
+  font-size: inherit;
+  line-height: 6.66;
+  display: block;
+  font-weight: 400;
+  color: #fff;
+  padding: 0 2em;
+  font-family:
+    var(--font-en-main), var(--font-ko-main), var(--font-ko-sub), 'Malgun Gothic', dotum, sans-serif;
+}
+.header .hd_lnb ul .depth1 .depth1_a span {
+  font-size: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+  height: auto;
+  color: inherit;
+  padding-bottom: 6px;
+}
+.header .hd_lnb ul .depth1 .depth_box {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 100%;
+  transform: translate(-50%, 0);
+  z-index: 5;
+  text-align: center;
+  padding: 26px 0;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.4s;
+}
+.header .hd_lnb ul .depth1 .depth_box.on {
+  max-height: 1000px;
+  opacity: 1;
+}
+/* 템플릿 추가분 — 객실이 많거나 이름이 길면 700px 배경판(.hd_lnb_bg) 밖으로 흘러 히어로 문구와 겹친다
+   (luxjay 객실 10개). 판 높이에서 끊고 세로로 스크롤한다. 닫힐 때는 위 `overflow:hidden` 이 그대로라
+   펼침 애니메이션(max-height 0 → 700)은 유지된다. 스크롤 영역이 #hd_lnb 안이라 휠을 굴려도 닫히지 않는다. */
+.header .hd_lnb ul .depth1 .depth_box.on {
+  box-sizing: border-box;
+  max-height: 700px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d9d9d9 transparent;
+}
+/* 스크롤바는 막대만 연한 회색 — 트랙은 비운다 (Safari 등 scrollbar-color 미지원 브라우저용) */
+.header .hd_lnb ul .depth1 .depth_box.on::-webkit-scrollbar {
+  width: 6px;
+}
+.header .hd_lnb ul .depth1 .depth_box.on::-webkit-scrollbar-track {
+  background: transparent;
+}
+.header .hd_lnb ul .depth1 .depth_box.on::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  background: #d9d9d9;
+}
+.header .hd_lnb ul .depth1 .depth_box li {
+  font-size: 15px;
+  line-height: 1;
+  padding: 10px 0;
+  font-weight: 300;
+  color: #fff;
+}
+.header .hd_lnb ul .depth1 .depth_box li a,
+.header .hd_lnb ul .depth1 .depth_box li a span {
+  display: block;
+  font-size: inherit;
+  color: inherit;
+  font-weight: inherit;
+}
+/* ⚠️ 원본은 이 버튼만 빨강(`#e60012` 글자 / `#e82c3c` hover)에 보라 테두리(`#573d57`)를
+   썼다 — 스킨의 다른 어느 곳과도 맞지 않는 조합이다. 서브 예약 버튼(`.table_wrap .btn_wrap`)과
+   같은 규격으로 `--color-secondary` 에 묶었다 (사용자 결정 2026-09-15).
+   아이콘도 같은 이유로 빨강 PNG(`ico_hd_reserve.png`) 대신 서브 버튼의 중립 아이콘
+   (`ico_btn_reserve.png`)을 쓴다 — `common/header.html` 참고. */
+.header .btn_reserve {
+  display: inline-block;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  color: var(--color-secondary);
+  /* ⚠️ 래퍼가 폭을 만들고 `a`(width:100%)가 그걸 채운다. padding/height 를 `a` 와 같은
+     값으로 둬야 알약 크기가 맞는다(원본은 3.125em/3em 으로 어긋나 있었다). */
+  height: 3em;
+  padding: 0 1.5625em 0 3.125em;
+}
+/* ── 예약 버튼 공용 규격 ─────────────────────────────────
+   헤더(`.header .btn_reserve a`)와 객실상세 표 아래(`.table_wrap .btn_wrap .btn_reserve`)는
+   **같은 버튼**이다. 원본은 색·굵기·아이콘이 제각각이었다 —
+   헤더는 빨강 글자 + 보라 테두리 + 빨강 아이콘, 서브는 검정 글자 + 파랑 테두리 + 검정 아이콘.
+   한 규격으로 묶었다 (사용자 결정 2026-09-15).
+   **헤더 쪽 규격으로 통일했다** — 글자 굵기는 normal(원본 서브는 600 이었다),
+   아이콘 높이는 16px(원본 서브는 21px).
+   자리·정렬·반응형 크기만 각자 유지한다 — 헤더는 좁은 상단 바, 서브는 넓은 본문이라
+   커지는 방향이 반대다. */
+.header .btn_reserve a,
+.table_wrap .btn_wrap .btn_reserve {
+  line-height: 3;
+  height: 3em;
+  padding: 0 1.5625em 0 3.125em;
+  border: 1px solid var(--color-secondary);
+  border-radius: 3em;
+  background-color: #fff;
+  color: var(--color-secondary);
+  background-repeat: no-repeat;
+  background-position: 24px 51%;
+  /* mask 미지원 브라우저용 폴백. 지원 브라우저에서는 @supports 가 끄고
+     `::before` 마스크가 `currentColor` 로 그린다. */
+  background-image: url('../images/common/ico_btn_reserve.png');
+  background-size: auto 16px;
+  position: absolute;
+  transition: all 0.5s;
+}
+
+/* 크기 — **객실상세(room) 버튼 기준으로 통일**했다 (사용자 결정 2026-09-15).
+   헤더는 font-size 가 래퍼에, 서브는 요소 자신에 붙어 있어 선택자가 둘로 갈린다. */
+.header .btn_reserve,
+.table_wrap .btn_wrap .btn_reserve {
+  font-size: 16px;
+}
+
+/* hover — secondary 로 채우고 글자·아이콘이 흰색으로 뒤집힌다 */
+.header .btn_reserve .over,
+.table_wrap .btn_wrap:hover .btn_reserve {
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: #fff;
+}
+
+/* 헤더 — 상단 바 우측에 붙는다. `<a>` 두 장을 겹쳐 교차 페이드한다. */
+.header .btn_reserve a {
+  display: block;
+  width: 100%;
+  right: 0;
+  top: 0;
+  font-size: inherit;
+}
+.header .btn_reserve .over {
+  opacity: 0;
+}
+.header .btn_reserve:hover a {
+  opacity: 0;
+}
+.header .btn_reserve:hover .over {
+  opacity: 1;
+}
+.header .btn_reserve span {
+  font-size: inherit;
+  color: inherit;
+  font-weight: inherit;
+}
+.header .btn_menu {
+  vertical-align: middle;
+  cursor: pointer;
+  height: 25px;
+  width: 30px;
+  position: relative;
+  z-index: 10;
+  display: none;
+}
+.header .btn_menu span {
+  width: 100%;
+  height: 4px;
+  position: absolute;
+  left: 0;
+  background: #fff;
+  transition: all 0.3s;
+  transform-origin: inherit;
+  border-radius: 10px;
+  opacity: 0.9;
+}
+.header .btn_menu span:nth-of-type(1) {
+  top: 0;
+}
+.header .btn_menu span:nth-of-type(2) {
+  top: 50%;
+  margin-top: -2px;
+}
+.header .btn_menu span:nth-of-type(3) {
+  bottom: 0;
+}
+.header .btn_menu.on span:nth-of-type(1) {
+  transform: rotate(45deg);
+  top: 50%;
+}
+.header .btn_menu.on span:nth-of-type(2) {
+  opacity: 0;
+}
+.header .btn_menu.on span:nth-of-type(3) {
+  transform: rotate(-45deg);
+  top: 50%;
+}
+/* ── 네이버 · 인스타그램 버튼 (socialLinks.blog / .instagram) ──────────────────
+   원본 luxjay 헤더에는 없는 템플릿 추가분. `.hd_inner` 안 한 벌로 PC·모바일을 겸한다.
+   PC: 예약 알약 바로 왼쪽. 알약 폭이 9.375em(래퍼 font-size 기준)이라 font-size 를 알약과
+   같은 단계(16/14/12px)로 두면 알약 크기가 바뀌어도 항상 알약 왼쪽 12~16px 에 붙는다.
+   N(초록)·인스타(그라데이션)는 자체 배경이 있는 컬러 아이콘이라 히어로 사진 위에서도 잘 보인다.
+   ⚠️ 버튼 표시는 매퍼가 `<a>` 의 인라인 display 로 정한다(기본 숨김). 여기서는 크기·자리만.
+   ⚠️ 이미지는 높이만 고정한다 — 인스타 로고가 122×126 이라 정사각 박스에 넣으면 찌그러진다. */
+.header .hd_social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: absolute;
+  top: 50%;
+  right: calc(9.375em + 16px);
+  transform: translateY(-50%);
+  z-index: 10;
+  font-size: 16px;
+  line-height: 0;
+}
+.header .hd_social a {
+  display: block;
+}
+.header .hd_social img {
+  display: block;
+  width: auto;
+  height: 30px;
+}
+.header .hd_lnb_bg {
+  position: absolute;
+  left: 0;
+  top: 100px;
+  right: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: -1;
+  overflow: hidden;
+  box-sizing: border-box;
+  height: 0;
+  transition: all 0.5s;
+}
+.header .hd_lnb_bg.on {
+  height: 700px;
+}
+.aside .aisde_inner {
+  position: fixed;
+  left: -100%;
+  top: 0;
+  height: 100%;
+  z-index: 9;
+  width: 100%;
+  text-align: center;
+  overflow-y: auto;
+  background: #0c0d0c;
+  transition: all 0.5s;
+  transition-timing-function: ease-in-out;
+}
+.aside.on .aisde_inner {
+  left: 0;
+}
+.aside .aside_box {
+  box-sizing: border-box;
+  width: calc(100% - 70px);
+  text-align: left;
+  margin: 100px auto;
+  border: 1px solid #fff;
+  border-width: 1px 0;
+}
+.aside .depth1 {
+  font-size: 18px;
+  line-height: 3.52;
+  color: #fff;
+  font-weight: 600;
+  padding-left: 1.92em;
+}
+.aside .depth1 + .depth1 {
+  border-top: 1px solid #515153;
+}
+.aside .depth1 .depth1_a,
+.aside .depth1 .depth1_a span {
+  font-size: inherit;
+  color: inherit;
+  font-weight: inherit;
+  display: block;
+}
+.aside .depth_list {
+  background: #fff;
+  display: none;
+  transition: none;
+}
+.aside .depth_list li {
+  padding: 1.08em 2.8em;
+  font-size: 12.5px;
+}
+.aside .depth_list li a {
+  color: #011;
+  line-height: 1.2;
+  font-size: inherit;
+  display: block;
+}
+
+@media screen and (max-width: 1450px) {
+  .header .hd_inner {
+    width: calc(100% - 100px);
+  }
+}
+@media screen and (max-width: 1280px) {
+  /* 헤더 예약 버튼은 **원본 크기 스텝**을 쓴다 — 좁은 상단 바라 서브와 달리 작아진다.
+     색·굵기·아이콘 규격만 서브와 공용이다. */
+  .header .btn_reserve {
+    font-size: 14px;
+  }
+  .header .btn_reserve a {
+    background-position: 20px 48%;
+  }
+  .header .logo {
+    height: 35px;
+    width: 96px;
+  }
+  .header .hd_lnb ul .depth1 {
+    font-size: 14px;
+  }
+  .header .hd_lnb_bg {
+    top: 86px;
+  }
+}
+@media only screen and (max-width: 1200px) {
+  .header .btn_reserve {
+    font-size: 12px;
+  }
+  .header .btn_reserve a {
+    background-position: 20px 48%;
+    background-size: auto 15px;
+  }
+  .header .logo {
+    height: 30px;
+    width: 83px;
+  }
+  .header .hd_lnb ul .depth1 {
+    font-size: 13px;
+  }
+  .header .hd_lnb ul .depth1 .depth_box li {
+    font-size: 13px;
+  }
+}
+@media only screen and (max-width: 1023px) {
+  .header .hd_inner {
+    padding: 20px 0;
+    width: calc(100% - 70px);
+  }
+  .header .logo {
+    transform: none;
+    position: static;
+  }
+  .header .hd_lnb {
+    display: none;
+  }
+  .header .btn_menu {
+    display: inline-block;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translate(0, -50%);
+  }
+  .header .hd_lnb_bg {
+    display: none !important;
+  }
+}
+@media only screen and (max-width: 860px) {
+  .header .hd_inner {
+    width: calc(100% - 40px);
+    padding: 15px 0;
+  }
+  .header .btn_menu {
+    width: 25px;
+    height: 22.5px;
+  }
+  .aside .aside_box {
+    width: calc(100% - 40px);
+  }
+}
+@media only screen and (max-width: 640px) {
+  .header .btn_reserve {
+    font-size: 12px;
+    padding: 0 10px 0 24px;
+    height: 2.4em;
+  }
+  .header .btn_reserve a {
+    padding: 0 10px 0 24px;
+    background-size: auto 10px;
+    background-position: 11px 50%;
+    line-height: 2.2;
+    height: 2.4em;
+  }
+  .header .hd_inner {
+    width: calc(100% - 20px);
+  }
+  .header .btn_menu {
+    width: 20px;
+    height: 17.5px;
+  }
+  .header .btn_menu span {
+    height: 2px;
+  }
+  .header .btn_menu span:nth-of-type(2) {
+    margin-top: -1px;
+  }
+  .header .logo {
+    height: 40px;
+    width: 125px;
+    vertical-align: top;
+  }
+  .aside .aside_box {
+    width: calc(100% - 20px);
+    margin: 60px auto;
+  }
+  .aside .depth1 {
+    font-size: 14px;
+    padding-left: 1.78em;
+  }
+}
+@media only screen and (max-width: 479px) {
+  .aside .depth1 {
+    font-size: 12.5px;
+  }
+}
+
+/* ── 소셜 버튼 반응형 ─────────────────────────────────────
+   크기: 30px(PC ≥1281) / 28(≤1280) / 26(≤1200·모바일) / 24(≤640) / 20(≤359, 로고 박스와 붙지 않게).
+   모바일(≤1023)은 메뉴가 숨고 햄버거가 왼쪽에 서므로 햄버거 바로 오른쪽으로 옮긴다
+   (알약 왼쪽에 두면 ≤414 에서 가운데 로고와 겹친다). */
+@media screen and (max-width: 1280px) {
+  .header .hd_social {
+    font-size: 14px;
+    right: calc(9.375em + 14px);
+  }
+  .header .hd_social img {
+    height: 28px;
+  }
+}
+@media only screen and (max-width: 1200px) {
+  .header .hd_social {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .header .hd_social img {
+    height: 26px;
+  }
+}
+@media only screen and (max-width: 1023px) {
+  .header .hd_social {
+    right: auto;
+    left: 44px;
+  }
+}
+@media only screen and (max-width: 860px) {
+  .header .hd_social {
+    left: 39px;
+  }
+}
+@media only screen and (max-width: 640px) {
+  .header .hd_social {
+    left: 30px;
+    gap: 6px;
+  }
+  .header .hd_social img {
+    height: 24px;
+  }
+}
+@media only screen and (max-width: 359px) {
+  .header .hd_social {
+    gap: 5px;
+  }
+  .header .hd_social img {
+    height: 20px;
+  }
+}
+
+/* ⚠️ **소셜 버튼이 보일 때(`[data-social='on']`)만 PC 메뉴를 로고~소셜 사이 가운데로 옮긴다.**
+   메뉴가 `.hd_inner` 가운데 정렬이라 오른쪽에 아이콘 2개가 붙으면 LOCATION 과 겹친다
+   (1451~1550 에서 15~30px, 1024 에서 24px). `padding-right` P 는 메뉴 중심을 P/2 만큼 왼쪽으로 민다.
+     ≥1651       보정 없음
+     1451~1650   `.hd_inner` 폭을 ≤1450 규칙(100% - 100px)으로 — 이 구간은 원래 1450 이하보다 내용폭이
+                 좁아(1451 에서 1091px vs 1450 에서 1350px) 메뉴가 들어갈 자리가 없다.
+                 로고·알약이 바깥쪽으로 130px 씩 이동한다.
+     ≤1650       padding-right 80px / ≤1280 120px / ≤1200 106px
+     ≤1100       메뉴 좌우 여백 2em → 1.6em
+   ⚠️ `.header *` 에 `transition: all` 이 걸려 있어 매퍼가 data-social 을 찍는 순간 폭·여백이
+      0.2s 동안 움직이며 잠깐 두 줄로 보일 수 있다 → 보정 대상은 transition 을 색·투명도로 한정한다. */
+@media screen and (min-width: 1451px) and (max-width: 1650px) {
+  [data-social='on'] .header .hd_inner {
+    width: calc(100% - 100px);
+    transition-property: color, background-color, border-color, opacity;
+  }
+}
+@media screen and (max-width: 1650px) {
+  [data-social='on'] .header .hd_lnb {
+    padding-right: 80px;
+    transition-property: color, background-color, border-color, opacity;
+  }
+}
+@media screen and (max-width: 1280px) {
+  [data-social='on'] .header .hd_lnb {
+    padding-right: 120px;
+  }
+}
+@media only screen and (max-width: 1200px) {
+  [data-social='on'] .header .hd_lnb {
+    padding-right: 106px;
+  }
+}
+@media only screen and (max-width: 1100px) {
+  [data-social='on'] .header .hd_lnb ul .depth1 .depth1_a {
+    padding: 0 1.6em;
+    transition-property: color, background-color, border-color, opacity;
+  }
+}
+
+/*** 하단 ***/
+.footer_wrap {
+  padding: 430px 0 90px;
+  position: relative;
+}
+.footer_wrap .ft_bg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+}
+.footer_wrap .ft_bg div {
+  width: 100%;
+  height: 100%;
+}
+.footer_wrap .inner {
+  position: relative;
+  font-size: 0;
+  padding: 0;
+}
+.footer_wrap .tel,
+.footer_wrap .info_box,
+.footer_wrap .ft_logo {
+  display: inline-block;
+  vertical-align: top;
+  box-sizing: border-box;
+}
+.footer_wrap .ft_logo img {
+  height: 100%;
+}
+.footer_wrap .info_box {
+  padding-left: 90px;
+  text-align: left;
+}
+/* ⚠️ 원본(luxjay)은 `.footer_wrap .info_box .info p, p>a` 로 묶어 두었다.
+   뒤의 `p>a` 는 스코프가 없어 **페이지 전역의 모든 `<p><a>`** 를 흰 글자로 만든다.
+   YBS 링크를 흰색으로 만들려던 것이므로, 같은 효과를 내면서 전역 오염만 없앤
+   `.info p > a` 로 좁혔다. (`reset.css` 의 `a {color:#666}` 를 이겨야 한다) */
+.footer_wrap .info_box .info p,
+.footer_wrap .info_box .info p > a {
+  font-size: 14px;
+  line-height: 1.64;
+  color: #fff;
+}
+.footer_wrap .info_box .info p + p {
+  display: inline-block;
+  vertical-align: middle;
+}
+.footer_wrap .info_box .info p + p + p:before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: 1px;
+  height: 12px;
+  background: #9ad288;
+  margin: 0 10px;
+}
+/* `.calendar` — luxjay 전용 줄. 실시간 달력(흰 평문) + 개인정보처리방침(흰 알약).
+   ⚠️ **초록 계열(`#61b253` / `#1e7900` / `#9ad288`)은 토큰으로 빼지 않았다.**
+      푸터 배경이 CSS 색이 아니라 `footer_bg.png` / `ft_bg_m.png` **이미지**라 초록이
+      이미지에 구워져 있다. 토큰으로 묶으면 업주가 색을 바꿔도 구분선·알약만 바뀌고
+      배경 이미지는 초록 그대로 남아 어긋난다(사용자 판단 2026-09-15).
+   ⚠️ `.privacy` 는 `<a>` **자기 자신**이라 글자색 `#1e7900` 이 그대로 먹는다.
+      gioia 처럼 `<p class="privacy"><a>` 로 감싸면 `reset.css` 의 `a {color:#666}` 가
+      상속을 이겨 회색이 된다 — luxjay 구조에서는 그 문제가 없다. */
+.footer_wrap .info_box .calendar a {
+  color: #fff;
+  font-size: 14px;
+}
+.footer_wrap .info_box .calendar .bar {
+  color: #fff;
+  font-size: 14px;
+  margin: 0 10px;
+}
+.footer_wrap .info_box .calendar .privacy {
+  font-size: 12px;
+  color: #1e7900;
+  line-height: 3.08;
+  font-weight: 500;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #61b253;
+  padding: 5px 10px;
+}
+.footer_wrap .info_box .copyright {
+  font-size: 0;
+}
+.footer_wrap .info_box .copyright p {
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 12px;
+  line-height: 1;
+  color: #fff;
+  margin-top: 2.41em;
+}
+.footer_wrap .info_box .copyright a {
+  font-size: 14px;
+  color: #fff;
+}
+.footer_wrap .tel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 27px;
+  padding-left: 2em;
+  line-height: 1.7;
+  height: 1.59em;
+  font-weight: 400;
+  letter-spacing: 2px;
+  color: #fff;
+  font-family:
+    var(--font-en-main), var(--font-ko-main), var(--font-ko-sub), 'Malgun Gothic', dotum, sans-serif;
+}
+.footer_wrap .tel a {
+  font-size: inherit;
+  color: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+}
+.ft_btn_reserve.on {
+  position: fixed;
+  bottom: 80px;
+  right: 7px;
+  z-index: 999;
+}
+.ft_btn_reserve.on > a > img {
+  width: 75px;
+  height: 75px;
+}
+
+@media only screen and (max-width: 1380px) {
+  .footer_wrap {
+    padding: 300px 10px 90px;
+  }
+  .footer_wrap .ft_logo {
+    height: 35px;
+  }
+  .footer_wrap .info_box {
+    padding-left: 50px;
+  }
+}
+@media only screen and (max-width: 1280px) {
+  .footer_wrap {
+    padding: 200px 10px 60px;
+  }
+  .footer_wrap .ft_logo {
+    height: 45px;
+  }
+  .footer_wrap .info_box {
+    padding-left: 40px;
+  }
+  .footer_wrap .info_box .info p {
+    font-size: 13px;
+  }
+  .footer_wrap .info_box .info p + p + p:before {
+    width: 1px;
+    height: 10px;
+    margin: 0 10px;
+  }
+  .footer_wrap .tel {
+    font-size: 20px;
+  }
+}
+@media only screen and (max-width: 1023px) {
+  .footer_wrap {
+    padding: 100px 10px 30px;
+  }
+  .footer_wrap .info_box {
+    padding-left: 0;
+    padding-top: 20px;
+    display: block;
+  }
+  .footer_wrap .tel {
+    top: 30px;
+  }
+}
+@media only screen and (max-width: 860px) {
+  /* ⚠️ 원본의 `.info .privacy` 모바일 규칙 4개(860/1280/640/479)는 전부 뺐다.
+     luxjay 마크업에서 `.privacy` 는 `.calendar` 안에 있어 이 셀렉터가 아무것도
+     매칭하지 않는다 — 원본에서도 죽어 있는 코드다(gioia 계열에서 넘어온 잔해). */
+  .footer_wrap .info_box .info p + p {
+    display: inline-block;
+  }
+  .footer_wrap .info_box .info p + p + p:before {
+    display: none;
+  }
+  .footer_wrap .tel {
+    top: 130px;
+  }
+}
+@media only screen and (max-width: 640px) {
+  .footer_wrap {
+    padding: 180px 10px 60px;
+  }
+  .footer_wrap .ft_bg div {
+    display: none;
+  }
+  .footer_wrap .ft_bg .for_m {
+    display: block;
+  }
+  .footer_wrap .info_box {
+    padding-left: 0px;
+  }
+  .footer_wrap .info_box .info p {
+    font-size: 13px;
+  }
+  .footer_wrap .info_box .info p + p + p:before {
+    width: 1px;
+    height: 10px;
+    margin: 0 10px;
+  }
+  .footer_wrap .tel {
+    font-size: 13.5px;
+    top: 90px;
+  }
+  .footer_wrap .info_box .copyright p {
+    margin-top: 15px;
+  }
+}
+@media only screen and (max-width: 479px) {
+  .footer_wrap {
+    padding: 45% 10px 20px;
+  }
+  .footer_wrap .tel {
+    top: 40px;
+  }
+}
+@media only screen and (max-width: 360px) {
+  .footer_wrap {
+    padding: 25% 10px 20px;
+  }
+}
+
+/* ── 푸터 농어촌민박사업자 이미지 (템플릿 확장) ─────────────────────
+   customFields.footer.ruralStayMark 가 있을 때만 매퍼가 노출한다(마크업 기본 숨김).
+   가운데 정보 블록(.info_box) 맨 위, 숙소명·주소 줄 위에 독립된 줄로 왼쪽 정렬해 둔다.
+   로고(.ft_logo)·전화번호(.tel)는 원래 자리 그대로다.
+   표시마크 이미지는 세로형(마크 + 신고번호 박스)이라 폭을 고정(PC 180px / 모바일 160px)하고 높이는 비율에 맡긴다.
+   신고번호가 읽히도록 모바일에서도 160px 아래로 줄이지 않는다. 단 여러 장(최대 3장)은 한 줄에 두고, 칸이 모자라면 매퍼가 장마다 max-width 를 나눠 함께 줄인다. */
+.footer_wrap .info_box .ft_rural_stay_mark_wrap {
+  margin-bottom: 16px;
+  font-size: 0; /* inline-block 이미지 사이 줄바꿈 공백을 없애 3장이 한 줄에 맞게 한다 */
+}
+.footer_wrap .info_box .ft_rural_stay_mark {
+  display: block;
+  width: 180px;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+@media only screen and (max-width: 640px) {
+  .footer_wrap .info_box .ft_rural_stay_mark {
+    width: 160px;
+  }
+}
+/* ⚠️ 1023px 이하에서는 정보 블록이 로고 아래로 내려가 이미지 줄만큼 푸터가 길어진다.
+   배경(언덕) 이미지는 푸터 바닥 기준이라 그대로면 로고가 언덕 위 밝은 바탕으로 올라가
+   흰 글자가 안 읽힌다. 이미지가 있을 때(매퍼가 .has_rural_stay_mark 를 붙임)만 보정한다.
+   - 641~1023: 배경이 cover(높이 기준)라 위 여백을 늘리면 로고가 언덕 안쪽으로 내려온다.
+   - 640 이하: 배경이 `100% auto`(폭 기준, 640x407)라 이미지 높이를 이미지 줄 높이(약 180px, 실측으로 맞춤)만큼 늘린다.
+     인라인 style 의 background 를 이겨야 해서 !important 다. */
+@media only screen and (min-width: 641px) and (max-width: 1023px) {
+  .footer_wrap.has_rural_stay_mark {
+    padding-top: 240px;
+  }
+}
+@media only screen and (max-width: 640px) {
+  .footer_wrap .info_box .ft_rural_stay_mark_wrap {
+    margin-bottom: 12px;
+  }
+  .footer_wrap.has_rural_stay_mark .ft_bg .for_m {
+    background-size: 100% calc(100vw * 407 / 640 + 180px) !important;
+  }
+}
+
+/*** 공통 ***/
+.title_box {
+  font-size: 0;
+  text-align: center;
+  padding: 0 10px;
+  word-break: keep-all;
+}
+.title_box h3 {
+  font-size: 50px;
+  line-height: 1.08;
+  color: #222;
+  font-weight: 600;
+  font-family:
+    var(--font-en-main), var(--font-ko-main), var(--font-ko-sub), 'Malgun Gothic', dotum, sans-serif;
+  position: relative;
+}
+.title_box .sub_txt {
+  font-size: 20px;
+  line-height: 1.6;
+  font-weight: 100;
+  margin-top: 0.75em;
+  color: #666;
+}
+.swiper-container {
+  overflow: hidden;
+}
+.swiper-pagination.paging {
+  position: static;
+  transform: none;
+  width: auto;
+}
+.swiper-arw.swiper-button-next,
+.swiper-arw.swiper-button-prev {
+  cursor: pointer;
+  width: auto;
+  height: auto;
+  margin: 0;
+  display: inline-block;
+  position: static;
+  font-size: 0;
+}
+.swiper-arw.swiper-button-next:after,
+.swiper-arw.swiper-button-prev:after {
+  display: none;
+}
+.swiper-horizontal .swiper-pagination.swiper-paging {
+  bottom: 104px;
+  text-align: center;
+  z-index: 5;
+  display: none;
+}
+.swiper-horizontal .swiper-pagination.swiper-paging .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  border-radius: 10px;
+  opacity: 1;
+  background: #fff;
+  transition: all 0.4s;
+}
+.swiper-horizontal .swiper-pagination.swiper-paging .swiper-pagination-bullet-active {
+  width: 50px;
+  background: #e2788f;
+}
+.title_box .arw {
+  font-size: 0;
+}
+.title_box .arw .swiper-arw {
+  display: inline-block;
+  vertical-align: middle;
+  width: 33px;
+  height: 12px;
+  font-size: 0;
+  left: inherit;
+  right: inherit;
+  position: relative;
+}
+.link {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* main_visual */
+.visual {
+  height: 100vh;
+  z-index: 0;
+  position: relative;
+}
+.visual .ico {
+  position: absolute;
+  left: 35px;
+  bottom: -135px;
+  width: 362px;
+  height: 269px;
+  z-index: 2;
+  animation: move1 2.5s ease-in-out infinite;
+  -webkit-animation: move1 2.5s ease-in-out infinite;
+}
+.visual .visual_box {
+  border-radius: 0 0 0 400px;
+  overflow: hidden;
+}
+.visual .visual_box,
+.visual .visual_box .swiper-container,
+.visual .visual_box .swiper-slide {
+  height: 100%;
+}
+.visual .visual_txt {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 100%;
+  padding: 0 40px;
+  box-sizing: border-box;
+  word-break: keep-all;
+}
+.visual .visual_txt strong,
+.visual .visual_txt p {
+  color: #fff;
+}
+.visual .visual_txt strong {
+  font-size: 50px;
+  line-height: 0.8;
+  font-weight: 600;
+  font-family:
+    var(--font-en-main), var(--font-ko-main), var(--font-ko-sub), 'Malgun Gothic', dotum, sans-serif;
+}
+.visual .visual_txt p {
+  font-size: 20px;
+  line-height: 1;
+  margin-top: 1.5em;
+}
+.visual .arw {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 200px);
+  height: 1px;
+  z-index: 2;
+}
+.visual .arw:after {
+  content: '';
+  display: block;
+  clear: both;
+}
+.visual .arw .swiper-arw {
+  width: 80px;
+  height: 80px;
+}
+.visual .arw .swiper-button-prev {
+  float: left;
+}
+.visual .arw .swiper-button-next {
+  float: right;
+}
+.visual .visual_control {
+  width: 190px;
+  height: 48px;
+  line-height: 48px;
+  border-radius: 48px;
+  font-size: 0;
+  text-align: center;
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  z-index: 2;
+  transform: translate(-50%, 0);
+  background: rgba(0, 0, 0, 0.2);
+}
+.visual .visual_control > * {
+  display: inline-block;
+  vertical-align: middle;
+}
+.visual .visual_control .swiper-arw {
+  width: 7px;
+  height: 10px;
+}
+.visual .visual_control .swiper-arw + .swiper-arw {
+  margin-left: 24px;
+}
+.visual .visual_control .swiper-pause {
+  width: 10px;
+  height: 10px;
+  margin-left: 22px;
+  cursor: pointer;
+  border: 3px solid #fff;
+  border-width: 0 3px;
+  box-sizing: border-box;
+}
+.visual .visual_control .swiper-start {
+  display: none;
+  margin-left: 21px;
+  cursor: pointer;
+  border-left: 5px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 9.45px solid #fff;
+  transform: rotate(92deg);
+}
+.visual .paging,
+.visual .paging span {
+  font-size: 0;
+}
+.visual .paging {
+  margin-left: 20px;
+  padding-top: 2px;
+}
+.visual .paging span {
+  font-size: 9px;
+  color: #fff;
+  position: relative;
+  font-family:
+    var(--font-en-main), var(--font-ko-main), var(--font-ko-sub), 'Malgun Gothic', dotum, sans-serif;
+}
+.visual .paging span + span {
+  padding-left: 10px;
+  margin-left: 6px;
+  font-weight: 100;
+}
+.visual .paging span + span:after {
+  content: '/';
+  display: inline-block;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  font-weight: 100;
+  font-size: inherit;
+  font-family: inherit;
+  transform: translateY(-50%);
+}
+.visual .paging .swiper-pagination-current {
+  font-weight: 600;
+}
+
+/* main_about1 */
+.main_about1 {
+  padding-top: 180px;
+  padding-bottom: 180px;
+}
+.main_about1 .title_box h3 {
+  position: relative;
+  display: inline-block;
+}
+.main_about1 .title_box h3 .ico01 {
+  width: 62px;
+  height: 46px;
+  top: -29px;
+  left: -44px;
+  position: absolute;
+}
+.main_about1 .title_box h3 .ico02 {
+  width: 23px;
+  height: 35px;
+  bottom: 38px;
+  right: -28px;
+  position: absolute;
+}
+.main_about1 .bnr_li {
+  font-size: 0;
+  box-sizing: border-box;
+  position: relative;
+  margin: 0 auto;
+}
+.main_about1 .bnr_li .inner {
+  overflow: hidden;
+  padding: 0;
+}
+.main_about1 .bnr_li .swiper-container {
+  padding-top: 120px;
+}
+.main_about1 .bnr_li .swiper-container ul {
+  width: calc(100% + 30px);
+  margin-left: 0px;
+  font-size: 0;
+}
+.main_about1 .bnr_li li {
+  position: relative;
+  text-align: center;
+  display: inline-block;
+  vertical-align: middle;
+  width: calc(25% - 30px);
+  margin: 0 10px;
+}
+.main_about1 .bnr_li li .img_box {
+  height: 0;
+  padding-bottom: 100%;
+  border-radius: 100%;
+  overflow: hidden;
+  margin: 0 auto;
+}
+.main_about1 .bnr_li li:nth-of-type(odd) .img_box {
+  margin-top: -30px;
+}
+.main_about1 .bnr_li li h4 {
+  font-size: 18px;
+  line-height: 1;
+  color: #111;
+  margin-top: 1.72em;
+}
+.main_about1 .bnr_li li p {
+  font-size: 15px;
+  line-height: 1;
+  margin-top: 10px;
+  color: #666;
+}
+.main_about1 .bnr_li li .over {
+  width: 200px;
+  height: 160px;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: all 0.6s;
+}
+.main_about1 .bnr_li li:hover .over {
+  bottom: 45px;
+  opacity: 1;
+}
+.main_about1 .about_bg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+}
+.main_about1 .about_bg div {
+  width: 100%;
+  height: 100%;
+}
+
+/* main_room */
+.main_room {
+  display: flex;
+  flex-direction: row-reverse;
+  position: relative;
+  margin-bottom: 200px;
+}
+.main_room .ico_wrap {
+  position: absolute;
+  right: 180px;
+  z-index: 2;
+  bottom: -10px;
+}
+.main_room .ico_wrap .ico01 {
+  margin-left: 155px;
+  width: 421px;
+  height: 314px;
+}
+.main_room .ico_wrap .ico02 {
+  margin-left: 155px;
+  width: 100px;
+  height: 154px;
+  position: absolute;
+  right: -50px;
+  top: -10px;
+  animation: move4 3s ease-in-out infinite;
+  -webkit-animation: move4 3s ease-in-out infinite;
+}
+.main_room .ico_wrap .ico03 {
+  display: none;
+}
+.main_room .title_box {
+  width: 32.2%;
+  box-sizing: border-box;
+  text-align: left;
+  padding-left: 3.153%;
+  padding-top: 38px;
+}
+.main_room .title_box h3 {
+  display: inline-block;
+}
+.main_room .title_box .sub_txt {
+  max-width: 330px;
+}
+.main_room .title_box h3 .ico01 {
+  width: 58px;
+  height: 60px;
+  top: -74px;
+  left: -135px;
+  position: absolute;
+  animation: move2 2.5s ease-in-out infinite;
+  -webkit-animation: move2 2.5s ease-in-out infinite;
+}
+.main_room .title_box h3 .ico02 {
+  width: 29px;
+  height: 30px;
+  top: 0px;
+  right: -136px;
+  position: absolute;
+  animation: move3 2s ease-in-out infinite;
+  -webkit-animation: move3 2s ease-in-out infinite;
+}
+.main_room .swiper-container {
+  position: relative;
+  width: calc(100% - 32.2%);
+  box-sizing: border-box;
+}
+.main_room .swiper-container .arw {
+  position: absolute;
+  top: calc(50% - 70px);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: calc(100% - 200px);
+  height: 1px;
+  z-index: 2;
+}
+.main_room .swiper-container .arw:after {
+  content: '';
+  display: block;
+  clear: both;
+}
+.main_room .swiper-container .arw .swiper-arw {
+  width: 80px;
+  height: 80px;
+}
+.main_room .swiper-container .arw .swiper-button-prev {
+  float: left;
+}
+.main_room .swiper-container .arw .swiper-button-next {
+  float: right;
+}
+.main_room .swiper-container .swiper-slide {
+  text-align: center;
+}
+.main_room .swiper-container .swiper-slide .img_box {
+  border-radius: 0 600px 600px 0;
+  overflow: hidden;
+}
+.main_room .swiper-container .swiper-slide .img_box .img {
+  width: 100%;
+  height: 100%;
+  height: 0;
+  padding-bottom: 40.78%;
+}
+.main_room .swiper-container .swiper-slide .txt_box h4 {
+  font-size: 18px;
+  line-height: 1;
+  color: #111;
+  margin-top: 1.72em;
+}
+.main_room .swiper-container .swiper-slide .txt_box p {
+  font-size: 15px;
+  line-height: 1;
+  margin-top: 10px;
+  color: #666;
+}
+
+/* main_fixed */
+.main_fixed {
+  padding: 330px 0;
+  text-align: center;
+  position: relative;
+  border-radius: 0 0 400px;
+  overflow: hidden;
+}
+.main_fixed:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  background: #ace3ff;
+  opacity: 0.1;
+}
+.main_fixed .title_box h3,
+.main_fixed .title_box .sub_txt {
+  color: #fff;
+}
+
+/* main_special */
+.main_special {
+  font-size: 0;
+  padding-top: 160px;
+}
+.main_special .bnr_li,
+.main_special .bnr {
+  display: inline-block;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+.main_special .title_box {
+  box-sizing: border-box;
+  text-align: left;
+  padding: 0;
+}
+.main_special .title_box h3 {
+  display: inline-block;
+  color: #222;
+}
+.main_special .title_box .sub_txt {
+  color: #666;
+}
+.main_special .title_box h3 .ico01 {
+  width: 224px;
+  height: 72px;
+  bottom: 0;
+  left: calc(100% + 30px);
+  position: absolute;
+}
+.main_special .bnr_li {
+  width: 53.6%;
+}
+.main_special .bnr_li ul {
+  font-size: 0;
+  padding-top: 65px;
+}
+.main_special .bnr_li li {
+  display: inline-block;
+  vertical-align: middle;
+  width: calc(33.3% - 16.666px);
+  text-align: center;
+  position: relative;
+}
+.main_special .bnr_li li + li {
+  margin-left: 25px;
+}
+.main_special .bnr_li li .img_box {
+  border-radius: 100%;
+  overflow: hidden;
+  margin: 0 auto;
+}
+.main_special .bnr_li li .img_box div {
+  height: 0;
+  padding-bottom: 100%;
+  width: 100%;
+  transition: all 0.4s;
+  transform: none;
+}
+.main_special .bnr_li li:hover .img_box div {
+  transform: scale(1.05);
+}
+.main_special .bnr_li li h4 {
+  font-size: 15px;
+  line-height: 1;
+  color: #666;
+  margin-top: 2em;
+}
+.main_special .bnr {
+  width: calc(100% - 53.6%);
+  padding-left: 105px;
+  position: relative;
+}
+.main_special .bnr .img_box {
+  height: 0;
+  padding-bottom: 100%;
+  border-radius: 100%;
+  overflow: hidden;
+}
+.main_special .bnr .ico01 {
+  width: 174px;
+  height: 192px;
+  top: -85px;
+  left: 50px;
+  position: absolute;
+  animation: move3 3s ease-in-out infinite;
+  -webkit-animation: move3 3s ease-in-out infinite;
+}
+.main_special .bnr .ico02 {
+  width: 248px;
+  height: 238px;
+  bottom: -15px;
+  right: -85px;
+  position: absolute;
+  animation: move1 2.5s ease-in-out infinite;
+  -webkit-animation: move1 2.5s ease-in-out infinite;
+}
+
+@media only screen and (max-width: 1650px) {
+  /* main_room */
+  .main_room {
+    background: none !important;
+  }
+  .main_room .ico_wrap {
+    left: inherit;
+    right: 15%;
+  }
+  .main_room .ico_wrap .ico01 {
+    margin-left: 0;
+    width: 300px;
+    height: 220px;
+  }
+  .main_room .ico_wrap .ico02 {
+    margin-left: 0;
+    width: 70px;
+    height: 105px;
+    right: -20px;
+    top: inherit;
+    bottom: 120px;
+  }
+
+  /* main_special */
+  .main_special {
+    background: none !important;
+  }
+  .main_special .bnr .ico02 {
+    right: 0;
+  }
+}
+@media only screen and (max-width: 1450px) {
+  /* 공통 */
+  .title_box h3 {
+    font-size: 58px;
+  }
+  .title_box .sub_txt {
+    font-size: 18px;
+  }
+
+  /* main_fixed */
+  .main_fixed {
+    padding: 200px 0;
+  }
+  .main_fixed strong {
+    line-height: 1.2;
+    font-size: 50px;
+  }
+}
+@media only screen and (max-width: 1280px) {
+  /* main_about1 */
+  .main_about1 .bnr_li {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .main_about1 .bnr_li .swiper-container {
+    padding-top: 100px;
+  }
+  .main_about1 .bnr_li li .over {
+    display: none;
+  }
+
+  /* main_room */
+  .main_room .ico_wrap {
+    right: 29%;
+  }
+  .main_room .ico_wrap .ico01 {
+    margin-left: 0;
+    width: 200px;
+    height: 140px;
+  }
+  .main_room .ico_wrap .ico02 {
+    margin-left: 0;
+    width: 31px;
+    height: 45px;
+    right: 10px;
+    top: inherit;
+    bottom: 120px;
+  }
+
+  /* main_special */
+  .main_special {
+    padding-top: 120px;
+  }
+  .main_special .title_box h3 .ico01 {
+    width: 162px;
+    height: 52px;
+    left: calc(100% + 30px);
+  }
+  .main_special .bnr_li ul {
+    font-size: 0;
+    padding-top: 55px;
+  }
+  .main_special .bnr {
+    width: calc(100% - 53.6%);
+    padding-left: 75px;
+  }
+  .main_special .bnr .ico01 {
+    width: 134px;
+    height: 152px;
+    top: -25px;
+    left: 150px;
+  }
+  .main_special .bnr .ico02 {
+    width: 228px;
+    height: 218px;
+  }
+}
+@media only screen and (max-width: 1200px) {
+  /* 공통 */
+  .title_box .sub_txt {
+    font-size: 16px;
+  }
+  .btn_wrap {
+    margin-top: 40px;
+  }
+
+  /* main_visual */
+  .visual {
+    height: 800px;
+  }
+  .visual .ico {
+    left: 15px;
+    bottom: -55px;
+    width: 260px;
+    height: 163px;
+  }
+  .visual .visual_box {
+    border-radius: 0 0 0 300px;
+  }
+
+  /* main_about1 */
+  .main_about1 .about_bg {
+    bottom: -20px;
+  }
+
+  /* main_fixed */
+  .main_fixed {
+    padding: 200px 0 100px;
+    border-radius: 0 0 200px;
+  }
+  .main_fixed strong {
+    font-size: 40px;
+  }
+}
+@media only screen and (max-width: 1023px) {
+  /* 공통 */
+  .title_box h3 {
+    font-size: 46px;
+  }
+  .btn_wrap {
+    margin-top: 30px;
+  }
+
+  /* main_visual */
+  .visual {
+    height: 750px;
+  }
+  .visual .visual_box {
+    border-radius: 0 0 0 250px;
+  }
+  .visual .visual_txt strong {
+    font-size: 40px;
+  }
+  .visual .visual_txt p {
+    font-size: 18px;
+  }
+  .visual .visual_control {
+    width: auto;
+    padding: 0 30px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 40px;
+    bottom: 30px;
+  }
+  .visual .arw {
+    width: calc(100% - 100px);
+  }
+  .visual .arw .swiper-arw {
+    width: 50px;
+    height: 50px;
+  }
+
+  /* main_about1 */
+  .main_about1 {
+    padding-top: 100px;
+    padding-bottom: 100px;
+  }
+  .main_about1 .bnr_li {
+    padding: 0 40px;
+    box-sizing: border-box;
+  }
+  .main_about1 .bnr_li .swiper-container {
+    padding-top: 80px;
+  }
+
+  /* main_room */
+  .main_room {
+    margin-bottom: 150px;
+    display: block;
+  }
+  .main_room .ico_wrap {
+    bottom: 20px;
+    right: 40px;
+  }
+  .main_room .ico_wrap .ico01 {
+    margin-left: 0;
+    width: 171px;
+    height: 127px;
+  }
+  .main_room .ico_wrap .ico02 {
+    margin-left: 0;
+    width: 35px;
+    height: 55px;
+    right: -20px;
+    top: inherit;
+    bottom: 70px;
+  }
+  .main_room .title_box {
+    width: 100%;
+    padding-left: 10px;
+    padding-top: 0;
+    padding-bottom: 23px;
+  }
+  .main_room .title_box h3 br {
+    display: none;
+  }
+  .main_room .title_box .sub_txt {
+    max-width: inherit;
+  }
+  .main_room .title_box h3 .ico01 {
+    width: 58px;
+    height: 60px;
+    top: -74px;
+    left: -135px;
+  }
+  .main_room .title_box h3 .ico02 {
+    width: 29px;
+    height: 30px;
+    top: -15px;
+    right: -36px;
+  }
+  .main_room .swiper-container {
+    width: calc(100% - 10px);
+  }
+  .main_room .swiper-container .arw {
+    top: calc(50% - 70px);
+    width: calc(100% - 150px);
+  }
+  .main_room .swiper-container .swiper-slide .img_box {
+    border-radius: 0 500px 500px 0;
+  }
+  .main_room .swiper-container .swiper-slide .txt_box h4 {
+    font-size: 18px;
+  }
+  .main_room .swiper-container .swiper-slide .txt_box p {
+    font-size: 15px;
+  }
+
+  /* main_fixed */
+  .main_fixed {
+    padding: 150px 0;
+    border-radius: 0 0 200px;
+    background-attachment: inherit !important;
+    background-position: 50% !important;
+    background-size: cover !important;
+  }
+  .main_fixed strong {
+    font-size: 30px;
+  }
+
+  /* main_special */
+  .main_special {
+    padding-top: 80px;
+  }
+  .main_special .title_box h3 .ico01 {
+    width: 162px;
+    height: 52px;
+    left: calc(100% + 30px);
+  }
+  .main_special .bnr_li ul {
+    padding-top: 45px;
+  }
+  .main_special .bnr_li li {
+    width: calc(33.3% - 10px);
+  }
+  .main_special .bnr_li li + li {
+    margin-left: 15px;
+  }
+  .main_special .bnr {
+    width: calc(100% - 53.6%);
+    padding-left: 55px;
+  }
+  .main_special .bnr .ico01 {
+    width: 114px;
+    height: 122px;
+    top: -25px;
+    left: 50px;
+  }
+  .main_special .bnr .ico02 {
+    width: 175px;
+    height: 168px;
+  }
+}
+@media only screen and (max-width: 860px) {
+  /* 공통 */
+  .title_box h3 {
+    font-size: 39px;
+  }
+  .title_box .sub_txt {
+    font-size: 15px;
+  }
+  .swiper-horizontal .swiper-pagination.swiper-paging {
+    bottom: 90px;
+  }
+  .swiper-horizontal .swiper-pagination.swiper-paging .swiper-pagination-bullet {
+    width: 8px;
+    height: 8px;
+    border-radius: 8px;
+  }
+  .swiper-horizontal .swiper-pagination.swiper-paging .swiper-pagination-bullet-active {
+    width: 30px;
+  }
+
+  /* main_visual */
+  .visual {
+    height: 600px;
+  }
+  .visual .ico {
+    width: 230px;
+    height: 144px;
+  }
+  .visual .visual_box {
+    border-radius: 0 0 0 200px;
+  }
+  .visual .visual_txt strong {
+    font-size: 35px;
+  }
+  .visual .visual_txt p {
+    font-size: 15px;
+  }
+  .visual .arw {
+    width: calc(100% - 50px);
+  }
+  .visual .arw .swiper-arw {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* main_about1 */
+  .main_about1 .title_box h3 .ico01 {
+    width: 40px;
+    height: 30px;
+    top: -25px;
+    left: -35px;
+  }
+  .main_about1 .title_box h3 .ico02 {
+    width: 15px;
+    height: 24px;
+    bottom: 12px;
+    right: -24px;
+  }
+  .main_about1 .bnr_li li h4 {
+    font-size: 16px;
+  }
+  .main_about1 .bnr_li li p {
+    font-size: 14px;
+  }
+
+  /* main_room */
+  .main_room {
+    margin-bottom: 100px;
+  }
+  .main_room .ico_wrap .ico01 {
+    margin-left: 0;
+    width: 131px;
+    height: 97px;
+  }
+  .main_room .ico_wrap .ico02 {
+    margin-left: 0;
+    width: 36px;
+    height: 55px;
+    right: -10px;
+    top: inherit;
+    bottom: 40px;
+  }
+  .main_room .title_box {
+    width: 100%;
+    padding-left: 10px;
+    padding-top: 0;
+    padding-bottom: 23px;
+  }
+  .main_room .title_box h3 .ico01 {
+    width: 58px;
+    height: 60px;
+    top: -74px;
+    left: -135px;
+  }
+  .main_room .title_box h3 .ico02 {
+    width: 29px;
+    height: 30px;
+    top: -15px;
+    right: -36px;
+  }
+  .main_room .swiper-container {
+    width: calc(100% - 10px);
+  }
+  .main_room .swiper-container .arw {
+    top: calc(50% - 70px);
+    width: calc(100% - 100px);
+  }
+  .main_room .swiper-container .arw .swiper-arw {
+    width: 60px;
+    height: 60px;
+  }
+  .main_room .swiper-container .swiper-slide .img_box {
+    border-radius: 0 400px 400px 0;
+  }
+  .main_room .swiper-container .swiper-slide .txt_box h4 {
+    font-size: 16px;
+  }
+  .main_room .swiper-container .swiper-slide .txt_box p {
+    font-size: 15px;
+  }
+
+  /* main_fixed */
+  .main_fixed {
+    border-radius: 0 0 100px;
+    padding: 125px 0;
+  }
+
+  /* main_special */
+  .main_special {
+    padding-top: 60px;
+  }
+  .main_special .title_box h3 .ico01 {
+    width: 112px;
+    height: 36px;
+    left: inherit;
+    z-index: -1;
+    right: -120px;
+  }
+  .main_special .title_box .sub_txt br {
+    display: none;
+  }
+  .main_special .bnr_li {
+    width: 100%;
+  }
+  .main_special .bnr_li ul {
+    padding-top: 25px;
+  }
+  .main_special .bnr_li li {
+    width: calc(33.3% - 5px);
+  }
+  .main_special .bnr_li li + li {
+    margin-left: 7.5px;
+  }
+  .main_special .bnr_li li h4 {
+    font-size: 14px;
+  }
+  .main_special .bnr {
+    width: 100%;
+    padding-left: 0;
+    padding-top: 29px;
+  }
+  .main_special .bnr .ico01 {
+    width: 114px;
+    height: 122px;
+    top: 25px;
+    left: 20px;
+  }
+  .main_special .bnr .ico02 {
+    width: 175px;
+    height: 168px;
+  }
+}
+@media only screen and (max-width: 767px) {
+  .visual .arw {
+    width: calc(100% - 40px);
+  }
+  .visual .arw .swiper-arw {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media only screen and (max-width: 640px) {
+  /* 공통 */
+  .title_box h3 {
+    font-size: 32px;
+    line-height: 1.2;
+  }
+  .title_box .sub_txt {
+    font-size: 10px;
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+  .swiper-horizontal .swiper-pagination.swiper-paging {
+    bottom: 60px;
+  }
+  .swiper-horizontal .swiper-pagination.swiper-paging .swiper-pagination-bullet {
+    width: 5px;
+    height: 5px;
+    border-radius: 5px;
+  }
+  .swiper-horizontal .swiper-pagination.swiper-paging .swiper-pagination-bullet-active {
+    width: 25px;
+  }
+
+  /* main_visual */
+  .visual {
+    height: 450px;
+  }
+  .visual .ico {
+    width: 150px;
+    height: 103px;
+  }
+  .visual .visual_box {
+    border-radius: 0 0 0 100px;
+  }
+  .visual .visual_txt strong {
+    font-size: 30px;
+  }
+  .visual .visual_txt p {
+    letter-spacing: 0;
+    line-height: 1.25;
+  }
+  .visual .arw {
+    width: calc(100% - 20px);
+  }
+  .visual .arw .swiper-arw {
+    display: block;
+    width: 28px;
+    height: 28px;
+  }
+  .visual .swiper-pause {
+    display: none;
+  }
+  .visual .swiper-arw {
+    display: none;
+  }
+  .visual .paging {
+    margin: 0 auto;
+  }
+
+  /* main_about1 */
+  .main_about1 {
+    padding-top: 80px;
+    padding-bottom: 50px;
+  }
+  .main_about1 .title_box h3 .ico01 {
+    width: 27px;
+    height: 20px;
+    top: -9px;
+    left: -21px;
+  }
+  .main_about1 .title_box h3 .ico02 {
+    width: 10px;
+    height: 15px;
+    bottom: 18px;
+    right: -14px;
+  }
+  .main_about1 .bnr_li {
+    padding: 0 10px;
+    display: block;
+    font-size: 0;
+  }
+  .main_about1 .bnr_li .swiper-container {
+    padding-top: 30px;
+  }
+  .main_about1 .bnr_li .swiper-wrapper {
+    display: block;
+    font-size: 0;
+    transform: none !important;
+  }
+  .main_about1 .bnr_li .swiper-container ul {
+    width: 100%;
+    margin: 0;
+  }
+  .main_about1 .bnr_li li {
+    width: calc(50% - 5px) !important;
+    margin: 0 !important;
+    margin-bottom: 15px !important;
+    display: inline-block;
+  }
+  .main_about1 .bnr_li li:nth-of-type(2n) {
+    margin-left: 10px !important;
+  }
+  .main_about1 .bnr_li li:nth-of-type(n + 3) {
+    margin-top: 15px;
+  }
+  .main_about1 .bnr_li li:nth-of-type(odd) .img_box {
+    margin-top: 0;
+  }
+  .main_about1 .bnr_li li h4 {
+    font-size: 14px;
+    margin-top: 0.8em;
+  }
+  .main_about1 .bnr_li li p {
+    font-size: 12px;
+  }
+  .main_about1 .bnr_li li .over {
+    width: 374px;
+    height: 289px;
+    right: -64px;
+  }
+
+  /* main_room */
+  .main_room {
+    margin-bottom: 38.5px;
+    display: block;
+    background: none !important;
+  }
+  .main_room .ico_wrap {
+    left: inherit;
+    right: 20px;
+  }
+  .main_room .ico_wrap .ico01 {
+    margin-left: 0;
+    width: 95px;
+    height: 77px;
+  }
+  .main_room .ico_wrap .ico02 {
+    margin-left: 0;
+    width: 24px;
+    height: 35px;
+    right: -10px;
+    top: inherit;
+    bottom: 40px;
+  }
+  .main_room .title_box {
+    width: 100%;
+    padding-left: 10px;
+    padding-top: 0;
+    padding-bottom: 23px;
+  }
+  .main_room .title_box h3 br {
+    display: none;
+  }
+  .main_room .title_box .sub_txt {
+    max-width: inherit;
+  }
+  .main_room .title_box h3 .ico01 {
+    width: 58px;
+    height: 60px;
+    top: -74px;
+    left: -135px;
+  }
+  .main_room .title_box h3 .ico02 {
+    width: 20px;
+    height: 20px;
+    top: -5px;
+    right: -26px;
+  }
+  .main_room .swiper-container {
+    width: calc(100% - 10px);
+  }
+  .main_room .swiper-container .arw {
+    top: calc(50% - 50px);
+    width: calc(100% - 60px);
+  }
+  .main_room .swiper-container .arw .swiper-arw {
+    width: 40px;
+    height: 40px;
+  }
+  .main_room .swiper-container .swiper-slide .img_box {
+    border-radius: 0 175px 175px 0;
+  }
+  .main_room .swiper-container .swiper-slide .txt_box h4 {
+    font-size: 13px;
+    margin-top: 10px;
+  }
+  .main_room .swiper-container .swiper-slide .txt_box p {
+    font-size: 14px;
+  }
+}
+
+@media only screen and (max-width: 479px) {
+  /* 공통 */
+  .title_box h3 {
+    font-size: 20px;
+  }
+
+  /* main_visual */
+  .visual {
+    height: 280px;
+  }
+  .visual .ico {
+    width: 90px;
+    height: 61.5px;
+    bottom: -30px;
+  }
+  .visual .visual_txt strong {
+    font-size: 20px;
+  }
+  .visual .visual_txt p {
+    font-size: 14px;
+  }
+  .visual .arw .swiper-arw {
+    width: 28px;
+    height: 28px;
+  }
+  .visual .visual_control {
+    padding: 0 20px;
+    height: 35px;
+    line-height: 35px;
+    border-radius: 24px;
+    bottom: 15px;
+  }
+
+  /* main_room */
+  .main_room .ico_wrap {
+    display: none;
+  }
+  .main_room .swiper-container .arw {
+    top: calc(50% - 39px);
+    width: calc(100% - 20px);
+  }
+  .main_room .swiper-container .arw .swiper-arw {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* main_special */
+  .main_special {
+    padding-top: 60px;
+  }
+  .main_special .title_box h3 .ico01 {
+    display: none;
+  }
+  .main_special .title_box .sub_txt br {
+    display: none;
+  }
+  .main_special .bnr_li li {
+    width: calc(33.3% - 5px);
+  }
+  .main_special .bnr_li li h4 {
+    margin-top: 10px;
+  }
+  .main_special .bnr .ico01 {
+    width: 60px;
+    height: 67px;
+    top: 25px;
+    left: 20px;
+  }
+  .main_special .bnr .ico02 {
+    width: 100px;
+    height: 92px;
+  }
+
+  /* main_fixed */
+  .main_fixed {
+    border-radius: 0 0 60px;
+    padding: 65px 0;
+  }
+  .main_fixed .title_box h3 {
+    font-size: 20px;
+  }
+  .main_fixed .title_box .sub_txt {
+    font-size: 14px;
+  }
+}
+
+/* ⚠️ **제목 서체 스택은 `en-main → ko-main → ko-sub` 3단이다.**
+   원본은 제목에 GmarketSans 한 종류만 써서 한/영 구분이 없다. 그대로 두면
+   `--font-ko-main` 이 어디에도 안 쓰여 업주가 바꿔도 아무 일이 없다.
+   브라우저가 **글리프 단위로 폴백**하므로 스택에 끼워 두면,
+   업주가 `en-main` 을 라틴 전용 폰트로 바꿨을 때 한글만 `ko-main` 이 받는다.
+   기본값은 둘 다 GmarketSans 라 렌더 결과는 원본과 같다. */
+
+/*** 서브 ***/
+/* 원본 style.css 676줄 이후. 현재는 main.html 이 쓰는 구간만 이식했다
+   (서브 공통 / about / view). 테이블·room·special·reservation·travel·traffic 은 미이식. */
+.sub_cont {
+  position: relative;
+}
+
+/* 서브 비주얼 — `.sub_wide_visual.visual` 이라 메인 히어로(`.visual`) 규칙을 그대로 쓰고
+   높이만 덮어쓴다. `.sub_visual`(500px)은 원본에 미디어쿼리 잔해만 남은 죽은 클래스다. */
+.sub_wide_visual {
+  height: 800px;
+  position: relative;
+}
+
+/* 서브 타이틀 */
+.sub_title {
+  padding: 88px 10px 86px;
+  text-align: center;
+  box-sizing: border-box;
+  word-break: keep-all;
+}
+.sub_title h3 {
+  font-size: 40px;
+  line-height: 1;
+  font-weight: 600;
+  color: #222;
+  font-family:
+    var(--font-en-main), var(--font-ko-main), var(--font-ko-sub), 'Malgun Gothic', dotum, sans-serif;
+  display: inline-block;
+  position: relative;
+}
+.sub_title h3 .ico01 {
+  width: 23px;
+  height: 35px;
+  position: absolute;
+  right: -30px;
+  top: -12px;
+}
+.sub_title .sub_txt {
+  font-size: 20px;
+  line-height: 1;
+  color: #666;
+  font-weight: 300;
+  margin-top: 1.5em;
+}
+
+/* about — 좌측 글 / 우측 원형 사진 2열.
+   ⚠️ 원본은 `.about_bnr` 하나 안에 `dl`(dt/dd 2쌍) + `ul.img_box`(사진 4장)를 몰아넣는다.
+      템플릿은 「제목 + 본문 + 사진」을 한 블록으로 보고 `about[]` 길이만큼 `.about_bnr` 를
+      반복 생성한다. 그래서 블록 간 간격(`.about_bnr + .about_bnr`)이 추가로 필요하다. */
+.about_bnr {
+  font-size: 0;
+}
+.about_bnr .ico01 {
+  width: 62px;
+  height: 46px;
+  position: absolute;
+  left: -48px;
+  top: -20px;
+}
+.about_bnr .txt_box,
+.about_bnr .img_box {
+  display: inline-block;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+.about_bnr .txt_box {
+  width: calc(100% - 47.1%);
+  position: relative;
+  padding-right: 20px;
+}
+.about_bnr .txt_box dt {
+  font-size: 25px;
+  line-height: 1;
+  color: #222;
+  font-weight: 400;
+  font-family:
+    var(--font-en-main), var(--font-ko-main), var(--font-ko-sub), 'Malgun Gothic', dotum, sans-serif;
+}
+.about_bnr .txt_box dd {
+  font-size: 20px;
+  line-height: 1.85;
+  color: #666;
+  margin-top: 1.6em;
+  font-weight: 300;
+  word-break: keep-all;
+}
+.about_bnr .txt_box dd + dt {
+  margin-top: 3.6em;
+}
+.about_bnr .img_box {
+  width: 47.1%;
+  font-size: 0;
+}
+.about_bnr .img_box li {
+  display: inline-block;
+  vertical-align: top;
+  width: calc(50% - 10px);
+  margin-bottom: 17px;
+  font-size: 0;
+}
+.about_bnr .img_box li:nth-of-type(2n) {
+  margin-left: 20px;
+}
+.about_bnr .img_box li .img {
+  border-radius: 100%;
+  overflow: hidden;
+  height: 0;
+  padding-bottom: 100%;
+}
+.about_bnr .img_box li h4,
+.about_bnr .img_box li p {
+  font-size: inherit;
+}
+
+/* view — 원형 사진 4장 가로 배치 */
+.view_bnr {
+  margin-bottom: 170px;
+}
+.view_bnr ul {
+  font-size: 0;
+}
+.view_bnr ul li {
+  display: inline-block;
+  vertical-align: middle;
+  width: calc(25% - 16.5px);
+  padding-bottom: 23.841%;
+  border-radius: 100%;
+  overflow: hidden;
+}
+.view_bnr ul li + li {
+  margin-left: 22px;
+}
+.view_bnr > div {
+  position: absolute;
+}
+.view_bnr .ico01 {
+  width: 62px;
+  height: 46px;
+  right: calc(100% - 7px);
+  top: -14px;
+}
+.view_bnr .ico02 {
+  width: 155px;
+  height: 168px;
+  right: -15px;
+  top: -57px;
+  animation: move3 3s ease-in-out infinite;
+}
+.view_bnr .ico03 {
+  width: 190px;
+  height: 168px;
+  right: -54px;
+  bottom: -60px;
+}
+
+@media only screen and (max-width: 1650px) {
+  .view_bnr .ico01 {
+    right: inherit;
+    top: -14px;
+    left: 10px;
+    width: 40px;
+    height: 30px;
+  }
+  .view_bnr .ico02 {
+    right: 10px;
+    top: -37px;
+    width: 130px;
+    height: 142px;
+  }
+  .view_bnr .ico03 {
+    right: 10px;
+    bottom: -40px;
+    width: 130px;
+    height: 115px;
+  }
+}
+@media only screen and (max-width: 1500px) {
+  .about_bnr .ico01 {
+    left: 5px;
+    top: -20px;
+  }
+}
+@media only screen and (max-width: 1380px) {
+  .about_bnr .ico01 {
+    width: 40px;
+    height: 30px;
+  }
+  .about_bnr .txt_box dt {
+    font-size: 20px;
+  }
+  .about_bnr .txt_box dd {
+    font-size: 18px;
+  }
+}
+@media only screen and (max-width: 1200px) {
+  .sub_wide_visual {
+    height: 400px;
+  }
+  .sub_title {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+  .sub_title h3 {
+    font-size: 30px;
+  }
+  .sub_title h3 .ico01 {
+    width: 20px;
+    height: 31px;
+    top: -20px;
+  }
+  .sub_title .sub_txt {
+    font-size: 16px;
+  }
+}
+@media only screen and (max-width: 1023px) {
+  .sub_wide_visual {
+    height: 350px;
+  }
+  .about_bnr .txt_box dt {
+    font-size: 18px;
+  }
+  .about_bnr .txt_box dd {
+    font-size: 15px;
+  }
+  .view_bnr {
+    margin-bottom: 120px;
+  }
+  .view_bnr .ico01 {
+    right: inherit;
+    top: -14px;
+    left: 10px;
+  }
+  .view_bnr .ico03 {
+    right: 10px;
+    bottom: -60px;
+  }
+}
+@media only screen and (max-width: 860px) {
+  .sub_wide_visual {
+    height: 300px;
+  }
+  .sub_title {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+  .sub_title h3 {
+    font-size: 28px;
+  }
+  .sub_title h3 .ico01 {
+    width: 15px;
+    height: 22px;
+    top: -10px;
+  }
+  .sub_title .sub_txt {
+    font-size: 15px;
+  }
+  .about_bnr .ico01 {
+    width: 32px;
+    height: 24px;
+    top: -35px;
+  }
+  .view_bnr {
+    margin-bottom: 120px;
+  }
+  .view_bnr ul li {
+    width: calc(25% - 9px);
+  }
+  .view_bnr ul li + li {
+    margin-left: 12px;
+  }
+  .view_bnr .ico01 {
+    width: 32px;
+    height: 24px;
+  }
+  .view_bnr .ico02 {
+    right: 10px;
+    top: -27px;
+    width: 100px;
+    height: 110px;
+  }
+  .view_bnr .ico03 {
+    bottom: -30px;
+    width: 100px;
+    height: 88px;
+  }
+}
+@media only screen and (max-width: 640px) {
+  .sub_wide_visual {
+    height: 250px;
+  }
+  .sub_title {
+    padding-top: 20px;
+    padding-bottom: 28px;
+  }
+  .sub_title h3 {
+    font-size: 17px;
+  }
+  .sub_title h3 .ico01 {
+    width: 10px;
+    height: 15px;
+    right: -18px;
+    top: -7px;
+  }
+  .sub_title .sub_txt {
+    font-size: 14px;
+    line-height: 1.28;
+    margin-top: 1.07em;
+  }
+  .about_bnr .ico01 {
+    display: none;
+  }
+  .about_bnr .txt_box,
+  .about_bnr .img_box {
+    display: block;
+  }
+  .about_bnr .txt_box {
+    width: 100%;
+  }
+  .about_bnr .txt_box dt {
+    font-size: 17px;
+  }
+  .about_bnr .txt_box dd {
+    font-size: 15px;
+    margin-top: 1.07em;
+    line-height: 1.2;
+  }
+  .about_bnr .txt_box dd + dt {
+    margin-top: 1.21em;
+  }
+  .about_bnr .img_box {
+    width: 100%;
+    padding-top: 27.5px;
+  }
+  .about_bnr .img_box li {
+    width: calc(50% - 5px);
+    margin-bottom: 12px;
+    font-size: 14px;
+    text-align: center;
+  }
+  .about_bnr .img_box li:nth-of-type(2n) {
+    margin-left: 10px;
+  }
+  .about_bnr .img_box li .img {
+    padding-bottom: 100%;
+  }
+  .view_bnr {
+    margin-bottom: 80px;
+  }
+  .view_bnr ul li {
+    width: calc(50% - 5px);
+    padding-bottom: 50%;
+    margin-bottom: 24px;
+  }
+  .view_bnr ul li + li {
+    margin-left: 0;
+  }
+  .view_bnr ul li:nth-of-type(2n) {
+    margin-left: 10px;
+  }
+  .view_bnr .ico01 {
+    display: none;
+  }
+  .view_bnr .ico02 {
+    right: 10px;
+    top: 50%;
+  }
+  .view_bnr .ico03 {
+    bottom: 10px;
+  }
+}
+@media only screen and (max-width: 479px) {
+  .sub_wide_visual {
+    height: 220px;
+  }
+  .view_bnr {
+    margin-bottom: 36px;
+  }
+  .view_bnr .ico02 {
+    width: 55px;
+    height: 60px;
+  }
+  .view_bnr .ico03 {
+    width: 79px;
+    height: 70px;
+  }
+}
+
+/* 서브 카테고리 (객실 탭) — layout-map / room 상단.
+   ⚠️ `.sld_list_lnb` 가 Swiper 컨테이너고 `ul` 이 `.swiper-wrapper` 다
+      (`slidesPerView:'auto'`). 탭이 화면 폭을 넘으면 좌우로 민다. */
+.sld_list_lnb {
+  text-align: center;
+  display: inline-block;
+  margin: 0 auto;
+}
+.sub_cate_wrap {
+  text-align: center;
+  z-index: 10;
+  padding: 20px 0;
+}
+.sub_cate_wrap .sld_list_lnb {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.sub_cate_wrap ul {
+  font-size: 0;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.sub_cate_wrap ul li {
+  font-size: 18px;
+  line-height: 2;
+  font-weight: 400;
+  color: #222;
+  display: inline-block;
+  vertical-align: middle;
+  width: auto;
+}
+.sub_cate_wrap ul li a {
+  color: inherit;
+  display: inline-block;
+  height: 100%;
+  font-weight: inherit;
+  font-size: inherit;
+  padding: 0 5px;
+}
+.sub_cate_wrap ul li.on a {
+  font-weight: 600;
+  border-bottom: 2px solid #222;
+}
+.sub_cate_wrap ul li + li:before {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 2px;
+  border-radius: 100%;
+  background: #535452;
+  margin: 0 10px 5px 15px;
+}
+
+/* room — 목록(layout-map)이 쓰는 부분만.
+   ⚠️ `.room_bnr` 의 나머지 규칙(`.img` + `ul` 2열)은 **객실 상세** 전용이라 뺐다.
+      목록의 `.room_bnr` 안에는 배치도 `<img>` 한 장뿐이고, `reset.css` 의
+      `img{max-width:100%}` 와 `.inner` 폭으로만 선다(원본에 전용 규칙이 없다). */
+.sub_room .visual .ico {
+  width: 248px;
+  height: 296px;
+}
+.room_bnr {
+  font-size: 0;
+}
+.sub_room .main_room {
+  padding-top: 180px;
+  margin-bottom: 0;
+}
+
+@media only screen and (max-width: 1650px) {
+  .sub_room .main_room .ico_wrap {
+    bottom: 0;
+    right: 11.6%;
+  }
+  .sub_room .main_room .ico_wrap .ico03 {
+    width: 260px;
+    height: 309px;
+  }
+}
+@media only screen and (max-width: 1380px) {
+  .sub_room .visual .ico {
+    width: 198px;
+    height: 236px;
+  }
+  .sub_room .main_room .title_box {
+    padding-left: 30px;
+  }
+}
+@media only screen and (max-width: 1280px) {
+  .sub_room .visual .ico {
+    width: 148px;
+    height: 176px;
+    bottom: -50px;
+  }
+}
+@media only screen and (max-width: 1023px) {
+  .sub_room .visual .ico {
+    width: 128px;
+    height: 146px;
+  }
+  .sub_room .main_room {
+    padding-top: 150px;
+  }
+}
+@media only screen and (max-width: 860px) {
+  .sub_cate_wrap ul li {
+    font-size: 15px;
+  }
+  .sub_room .visual .ico {
+    width: 98px;
+    height: 116px;
+    bottom: -30px;
+  }
+  .sub_room .main_room {
+    padding-top: 100px;
+  }
+}
+@media only screen and (max-width: 640px) {
+  .sub_cate_wrap {
+    padding: 18.5px 10px;
+  }
+  .sub_cate_wrap ul li {
+    font-size: 14px;
+    line-height: 1.71;
+  }
+  .sub_cate_wrap ul li.on a {
+    border-bottom: 1px solid #222;
+  }
+  .sub_room .visual .ico {
+    width: 82px;
+    height: 96px;
+  }
+  .sub_room .main_room {
+    padding-top: 38.5px;
+  }
+  .sub_room .main_room .ico_wrap {
+    right: 20px;
+  }
+}
+
+/* 서브 테이블 — 객실 상세 / 이용안내가 같이 쓴다.
+   ⚠️ 여기서만 **블루 계열**(`#88a8c5` 상단선 / `#c2cfda` 격자 / `#7396b6` 버튼)이 나온다.
+      푸터·알약의 초록과 다른 계열인데 두 원본이 같은 값을 쓴다 — 브랜드 색이 아니다.
+      theme 토큰 최종 배정 때 이 3계열(초록/빨강/파랑)을 함께 판단한다. */
+.table_wrap {
+  padding-top: 103px;
+  padding-bottom: 170px;
+}
+.table_wrap .title_box {
+  margin-bottom: 56px;
+}
+.table_default {
+  border-collapse: collapse;
+  /* 표 상단선 — secondary 84% + 흰색 (원본 #88a8c5, ΔRGB 최대 3) */
+  border-top: 2px solid color-mix(in srgb, var(--color-secondary) 84%, #fff);
+  border-bottom: 0;
+  table-layout: fixed;
+}
+.table_default th,
+.table_default td {
+  font-size: 14px;
+  letter-spacing: -0.3px;
+  padding: 10px 5px;
+  color: #111;
+  word-break: break-all;
+  font-weight: 300;
+  transition: all 0.2s;
+  vertical-align: middle;
+  text-align: center;
+  box-sizing: border-box;
+  /* 표 격자 — secondary 45% + 흰색 (원본 #c2cfda, ΔRGB 최대 4) */
+  border-right: 1px solid color-mix(in srgb, var(--color-secondary) 45%, #fff);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-secondary) 45%, #fff);
+  background: #fff;
+}
+.table_default th {
+  font-weight: 500;
+}
+.table_default strong {
+  font-weight: 600;
+  color: #333;
+}
+.table_default .bg {
+  /* 표 강조행 — secondary 11% + 흰색 (원본 #eaf5ff, ΔRGB 최대 8) */
+  background: color-mix(in srgb, var(--color-secondary) 11%, #fff);
+}
+.table_default tr:hover td {
+  color: #333;
+}
+.table_default tbody td:last-of-type {
+  border-right: 0;
+}
+.table_default tbody td:nth-of-type(1) {
+  width: 190px;
+  color: #333;
+}
+.table_default tbody td:nth-of-type(2) {
+  width: 100px;
+}
+.table_default tbody td:nth-of-type(3) {
+  width: 320px;
+}
+.table_default tbody td:nth-of-type(4) {
+  width: 140px;
+}
+.table_text {
+  font-size: 13px;
+  padding: 20px 15px;
+  color: #666;
+}
+.table_text li {
+  line-height: 1.5;
+  color: #666;
+  font-size: inherit;
+}
+.table_text li:before {
+  content: '';
+  display: inline-block;
+  vertical-align: middle;
+  width: 2px;
+  height: 2px;
+  background: #666;
+  border-radius: 100%;
+  margin-right: 5px;
+}
+.table_text li + li {
+  margin-top: 5px;
+}
+.table_text strong {
+  font-weight: 600;
+  font-size: inherit;
+}
+
+/* 예약 버튼 — `<a>` 두 장을 겹쳐 두고 hover 시 교차 페이드 (헤더 버튼과 같은 방식) */
+.table_wrap .btn_wrap {
+  position: relative;
+  text-align: center;
+  margin-top: 100px;
+}
+/* ⚠️ 헤더 예약 버튼과 **같은 규격**이다 — 흰 배경 + secondary 글자·테두리·아이콘,
+   hover 시 secondary 로 채우고 글자·아이콘이 흰색으로 뒤집힌다.
+   원본은 기본 글자가 `#111`(검정)이었는데 헤더와 통일했다 (사용자 결정 2026-09-15). */
+/* 객실상세 표 아래 — 본문 가운데 정렬 */
+.table_wrap .btn_wrap .btn_reserve {
+  display: inline-block;
+  font-size: 16px;
+  z-index: 10;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+.table_wrap .btn_wrap .btn_reserve.over {
+  opacity: 0;
+}
+.table_wrap .btn_wrap:hover .btn_reserve {
+  opacity: 0;
+}
+.table_wrap .btn_wrap:hover .btn_reserve.over {
+  opacity: 1;
+}
+
+/* 객실 상세 */
+.sub_room_detail .sub_wide_visual {
+  height: 800px;
+}
+.sub_room_detail .visual .ico {
+  width: 214px;
+  height: 262px;
+}
+.room_bnr .img,
+.room_bnr ul,
+.room_bnr ul li {
+  display: inline-block;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+.room_bnr .img {
+  width: 46.885%;
+  height: 0;
+  padding-bottom: 46.885%;
+  border-radius: 100%;
+  overflow: hidden;
+}
+.room_bnr ul {
+  width: calc(100% - 46.885%);
+  padding-left: 3.984%;
+  position: relative;
+  font-size: 0;
+}
+.room_bnr ul li {
+  width: calc(50% - 10px);
+  height: 0;
+  padding-bottom: 50%;
+  border-radius: 100%;
+  overflow: hidden;
+  margin-bottom: 17px;
+}
+.room_bnr ul li:nth-of-type(2n) {
+  margin-left: 20px;
+}
+.room_bnr .ico01 {
+  width: 237px;
+  height: 165px;
+  left: 0;
+  bottom: 0;
+  position: absolute;
+}
+.room_bnr .ico02 {
+  width: 114px;
+  height: 167px;
+  left: 47%;
+  top: 0;
+  position: absolute;
+  animation: move3 3s ease-in-out infinite;
+}
+
+@media only screen and (max-width: 1380px) {
+  .sub_room_detail .visual .ico {
+    width: 210px;
+    height: 146px;
+    bottom: -50px;
+  }
+}
+@media only screen and (max-width: 1280px) {
+  .sub_room_detail .sub_wide_visual {
+    height: 500px;
+  }
+  .sub_room_detail .visual .ico {
+    width: 166px;
+    height: 204px;
+    bottom: -50px;
+  }
+}
+@media only screen and (max-width: 1200px) {
+  .btn_wrap {
+    margin-top: 40px;
+  }
+  .table_default tbody td:nth-of-type(1) {
+    width: 130px;
+  }
+  .table_default tbody td:nth-of-type(2) {
+    width: 80px;
+  }
+  .table_default tbody td:nth-of-type(3) {
+    width: 150px;
+  }
+  .table_default tbody td:nth-of-type(4) {
+    width: 100px;
+  }
+}
+@media only screen and (max-width: 1023px) {
+  .btn_wrap {
+    margin-top: 30px;
+  }
+  .table_wrap {
+    padding-top: 80px;
+    padding-bottom: 120px;
+  }
+  .table_default tbody td:nth-of-type(3) {
+    width: 100px;
+  }
+  .table_default tbody td:nth-of-type(4) {
+    width: 80px;
+  }
+  .table_wrap .btn_wrap {
+    margin-top: 30px;
+  }
+  .table_wrap .btn_wrap .btn_reserve {
+    font-size: 18px;
+    padding: 0 1.8em 0 3.2em;
+    line-height: 2.5;
+    height: 2.5em;
+    border-radius: 2.5em;
+    background-position: 27px 51%;
+  }
+  .sub_room_detail .visual .ico {
+    width: 119px;
+    height: 146px;
+    bottom: -20px;
+  }
+  .room_bnr .ico01 {
+    width: 140px;
+    height: 100px;
+    left: 20px;
+  }
+  .room_bnr .ico02 {
+    width: 94px;
+    height: 138px;
+  }
+}
+@media only screen and (max-width: 860px) {
+  .table_wrap {
+    padding-top: 70px;
+    padding-bottom: 100px;
+  }
+  .table_default tbody td:nth-of-type(1) {
+    width: 80px;
+    font-size: 13px;
+  }
+  .btn_wrap .btn_reserve {
+    font-size: 14px;
+  }
+  .sub_room_detail .sub_wide_visual {
+    height: 450px;
+  }
+  .sub_room_detail .visual .ico {
+    width: 88px;
+    height: 101px;
+    bottom: -20px;
+  }
+}
+@media only screen and (max-width: 640px) {
+  .table_wrap {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+  .table_wrap .title_box {
+    margin-bottom: 32px;
+  }
+  .table_default th {
+    background: #f8f8f8;
+    font-weight: 600;
+    color: #333;
+  }
+  .table_default tbody td:nth-of-type(1) {
+    width: 200px;
+    font-size: 12px;
+  }
+  .table_default tbody td:nth-of-type(4) {
+    width: auto;
+  }
+  .table_wrap .btn_wrap {
+    margin-top: 20px;
+  }
+  .table_wrap .btn_wrap .btn_reserve {
+    font-size: 15px;
+    padding: 0 1.33em 0 2.66em;
+    line-height: 2.33;
+    height: 2.33em;
+    border-radius: 2.33em;
+    background-position: 20px 50%;
+  }
+  .sub_room_detail .sub_wide_visual {
+    height: 280px;
+  }
+  .sub_room_detail .visual .ico {
+    width: 50px;
+    height: 59px;
+  }
+  .room_bnr .img {
+    width: 100%;
+    padding-bottom: 100%;
+  }
+  .room_bnr .ico01 {
+    width: 120px;
+    height: 84px;
+    left: 20px;
+    bottom: inherit;
+    top: 38%;
+  }
+  .room_bnr .ico02 {
+    width: 74px;
+    height: 108px;
+    top: 50%;
+    left: 10px;
+  }
+  .room_bnr ul {
+    width: 100%;
+    padding-left: 0;
+    padding-top: 35px;
+  }
+  .room_bnr ul li {
+    width: calc(50% - 5px);
+    margin-bottom: 23px;
+  }
+  .room_bnr ul li:nth-of-type(2n) {
+    margin-left: 10px;
+  }
+}
+@media only screen and (max-width: 479px) {
+  .table_default th,
+  .table_default td {
+    font-size: 12px;
+  }
+  .table_default tbody td:nth-of-type(1) {
+    width: 100px;
+  }
+  .room_bnr .ico01 {
+    width: 100px;
+    height: 70px;
+    left: 10px;
+    bottom: inherit;
+    top: 36%;
+  }
+  .room_bnr .ico02 {
+    width: 53px;
+    height: 78px;
+  }
+}
+
+/* special (부대시설 상세)
+   ⚠️ `.special_bnr` 두 개가 **좌우 반전**으로 온다.
+      1번: 원형 사진(43.4%) 왼쪽 + 글 오른쪽
+      2번: 글 왼쪽 + 원형 사진 2장(49.6%) 오른쪽 — `+ .special_bnr` 선택자로 갈린다.
+      그래서 블록 순서를 바꾸면 레이아웃이 뒤집힌다. */
+.sub_special .visual .ico {
+  width: 313px;
+  height: 232px;
+}
+.special_bnr {
+  font-size: 0;
+  position: relative;
+}
+.special_bnr .ico01 {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 170px;
+  height: 213px;
+}
+.special_bnr .ico02 {
+  position: absolute;
+  left: -125px;
+  top: -60px;
+  width: 116px;
+  height: 96px;
+  animation: move3 3s ease-in-out infinite;
+}
+.special_bnr .ico03 {
+  position: absolute;
+  right: -115px;
+  top: 50%;
+  width: 917px;
+  height: 110px;
+}
+.special_bnr .img_box,
+.special_bnr .txt_box,
+.special_bnr + .special_bnr .img_box li {
+  display: inline-block;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+.special_bnr .img_box {
+  position: relative;
+  width: 43.4%;
+}
+.special_bnr .img_box .img {
+  width: 100%;
+  height: 0;
+  padding-bottom: 100%;
+  border-radius: 100%;
+  overflow: hidden;
+}
+.special_bnr .img_box .bg {
+  width: 374px;
+  height: 289px;
+  position: absolute;
+  right: -35px;
+  bottom: -35px;
+  z-index: -1;
+}
+.special_bnr .txt_box {
+  width: calc(100% - 43.4%);
+  padding-left: 130px;
+}
+.special_bnr .txt_box dt {
+  font-size: 25px;
+  line-height: 1;
+  color: #222;
+  font-weight: 400;
+  font-family:
+    var(--font-en-main), var(--font-ko-main), var(--font-ko-sub), 'Malgun Gothic', dotum, sans-serif;
+}
+.special_bnr .txt_box dd {
+  font-size: 20px;
+  line-height: 1.85;
+  color: #666;
+  margin-top: 2.06em;
+  font-weight: 300;
+  word-break: keep-all;
+}
+.special_bnr .txt_box dd + dt {
+  margin-top: 3.6em;
+}
+.special_bnr + .special_bnr {
+  margin-top: 73px;
+}
+.special_bnr + .special_bnr .txt_box {
+  width: calc(100% - 49.6%);
+  padding-left: 0;
+}
+.special_bnr + .special_bnr .img_box {
+  width: 49.6%;
+  font-size: 0;
+}
+.special_bnr + .special_bnr .img_box li {
+  width: calc(50% - 11px);
+  height: 0;
+  padding-bottom: 50%;
+  border-radius: 100%;
+  overflow: hidden;
+}
+.special_bnr + .special_bnr .img_box li + li {
+  margin-left: 22px;
+}
+
+@media only screen and (max-width: 1500px) {
+  .special_bnr .ico02 {
+    left: 10px;
+  }
+  .special_bnr .ico03 {
+    right: -20px;
+  }
+}
+@media only screen and (max-width: 1380px) {
+  .sub_special .visual .ico {
+    width: 270px;
+    height: 200px;
+  }
+  .special_bnr .ico01 {
+    width: 130px;
+    height: 163px;
+  }
+  .special_bnr .ico02 {
+    width: 86px;
+    height: 71px;
+  }
+  .special_bnr .ico03 {
+    width: 648px;
+    height: 80px;
+    right: -120px;
+  }
+  .special_bnr .img_box .bg {
+    width: 305px;
+    height: 239px;
+    right: -25px;
+    bottom: -15px;
+  }
+}
+@media only screen and (max-width: 1200px) {
+  .sub_special .visual .ico {
+    width: 230px;
+    height: 170px;
+  }
+  .special_bnr .txt_box {
+    padding-left: 80px;
+  }
+  .special_bnr .txt_box dt {
+    font-size: 20px;
+  }
+  .special_bnr .txt_box dd {
+    font-size: 18px;
+  }
+}
+@media only screen and (max-width: 1023px) {
+  .sub_special .visual .ico {
+    width: 210px;
+    height: 155px;
+  }
+  .special_bnr .ico01 {
+    width: 100px;
+    height: 125px;
+  }
+  .special_bnr .ico02 {
+    width: 66px;
+    height: 55px;
+  }
+  .special_bnr .ico03 {
+    right: -160px;
+  }
+  .special_bnr .txt_box {
+    padding-left: 60px;
+  }
+  .special_bnr .txt_box dt {
+    font-size: 18px;
+  }
+  .special_bnr .txt_box dd {
+    font-size: 16px;
+  }
+}
+@media only screen and (max-width: 860px) {
+  .sub_special .visual .ico {
+    width: 120px;
+    height: 89px;
+    bottom: -20px;
+  }
+  .special_bnr .ico01 {
+    width: 80px;
+    height: 100px;
+  }
+  .special_bnr .ico02 {
+    width: 46px;
+    height: 38px;
+    top: -50px;
+  }
+  .special_bnr .ico03 {
+    display: none;
+  }
+  .special_bnr .txt_box {
+    padding-left: 40px;
+  }
+  .special_bnr .txt_box dt {
+    font-size: 17px;
+  }
+  .special_bnr .txt_box dd {
+    font-size: 15px;
+  }
+  .special_bnr .img_box .bg {
+    width: 255px;
+    height: 199px;
+    right: -15px;
+    bottom: -5px;
+  }
+}
+@media only screen and (max-width: 640px) {
+  .sub_special .visual .ico {
+    width: 100px;
+    height: 73px;
+    left: 10px;
+  }
+  .special_bnr .ico01 {
+    right: 0;
+    top: 64%;
+  }
+  .special_bnr .ico02 {
+    left: inherit;
+    top: 40px;
+    right: 0;
+  }
+  .special_bnr .img_box {
+    width: 100%;
+    padding: 0 10px;
+  }
+  .special_bnr .img_box .bg {
+    right: 5px;
+    bottom: -15px;
+  }
+  .special_bnr .txt_box {
+    width: 100%;
+    padding-left: 0;
+    padding-top: 17.5px;
+  }
+  .special_bnr .txt_box dt {
+    margin-top: 2.26em;
+  }
+  .special_bnr .txt_box dd {
+    line-height: 1.2;
+    margin-top: 1.07em;
+  }
+  .special_bnr .txt_box dd + dt {
+    margin-top: 2.26em;
+  }
+  .special_bnr + .special_bnr {
+    margin-top: 0;
+  }
+  .special_bnr + .special_bnr .txt_box {
+    width: 100%;
+    padding-left: 0;
+  }
+  .special_bnr + .special_bnr .img_box {
+    width: 100%;
+    font-size: 0;
+    margin-top: 40px;
+    padding: 0;
+  }
+  .special_bnr + .special_bnr .img_box li {
+    width: calc(50% - 5px);
+  }
+  .special_bnr + .special_bnr .img_box li + li {
+    margin-left: 10px;
+  }
+}
+@media only screen and (max-width: 479px) {
+  .special_bnr .ico01 {
+    width: 60px;
+    height: 74px;
+    top: 60%;
+  }
+  .special_bnr .img_box .bg {
+    width: 150px;
+    height: 120px;
+    bottom: 0;
+  }
+  .special_bnr .txt_box dt {
+    font-size: 15px;
+  }
+  .special_bnr .txt_box dd {
+    font-size: 14px;
+  }
+}
+@media only screen and (max-width: 360px) {
+  .special_bnr .ico01 {
+    top: 50%;
+  }
+  .special_bnr .ico02 {
+    top: 20px;
+  }
+}
+
+/* reservation (이용안내) */
+.sub_reserve .visual .ico {
+  width: 214px;
+  height: 229px;
+}
+.sub_reserve .sub_title {
+  padding-top: 150px;
+}
+.reserve_info {
+  margin: 0 auto;
+  font-size: 0;
+}
+.reserve_info h3 {
+  font-size: 25px;
+  line-height: 1;
+  margin-top: 2.8em;
+  margin-bottom: 1.8em;
+  font-weight: 600;
+  color: #222;
+  font-family:
+    var(--font-en-main), var(--font-ko-main), var(--font-ko-sub), 'Malgun Gothic', dotum, sans-serif;
+}
+.reserve_info dl {
+  line-height: 1.76;
+}
+.reserve_info dt {
+  color: #111;
+  font-weight: 500;
+}
+.reserve_info dd {
+  font-size: 17px;
+  color: #666;
+  margin-top: 2.17em;
+  line-height: 1.76;
+  font-weight: 300;
+  word-break: keep-all;
+}
+.reserve_info dd + dt {
+  margin-top: 3.17em;
+}
+
+/* travel (주변여행지)
+   ⚠️ `li` 는 flex 다. 짝수 항목은 `row-reverse` 로 사진이 오른쪽으로 간다.
+   ⚠️ 번호(`01.`)는 `h4:before` 의 CSS counter 다 — 마크업에 넣지 말 것. */
+.sub_travel .visual .ico {
+  width: 266px;
+  height: 238px;
+  bottom: -70px;
+}
+.sub_travel .sub_title {
+  padding-top: 150px;
+}
+.travel_list {
+  margin: 0 auto;
+  counter-reset: section;
+  position: relative;
+}
+.travel_list .ico01 {
+  width: 169px;
+  height: 176px;
+  position: absolute;
+  right: -78px;
+  top: -70px;
+  animation: move3 3s ease-in-out infinite;
+}
+.travel_list .ico02 {
+  width: 245px;
+  height: 264px;
+  position: absolute;
+  left: calc(100% - 70px);
+  top: 43.7%;
+  z-index: 2;
+}
+.travel_list li {
+  font-size: 0;
+  display: flex;
+  align-items: center;
+}
+.travel_list li + li {
+  padding-top: 60px;
+}
+.travel_list li .img_box {
+  width: 43%;
+  position: relative;
+}
+.travel_list li .img_box .img {
+  width: 100%;
+  height: 0;
+  padding-bottom: 100%;
+  border-radius: 100%;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+.travel_list li .img_box .bg {
+  width: 374px;
+  height: 289px;
+  position: absolute;
+  z-index: 0;
+}
+.travel_list li .txt_box {
+  box-sizing: border-box;
+  padding-left: 130px;
+  word-break: keep-all;
+  width: calc(100% - 43%);
+}
+.travel_list li .txt_box h4 {
+  font-size: 25px;
+  line-height: 1;
+  color: #222;
+  font-family:
+    var(--font-en-main), var(--font-ko-main), var(--font-ko-sub), 'Malgun Gothic', dotum, sans-serif;
+}
+.travel_list li .txt_box h4:before {
+  counter-increment: section;
+  content: '0' counter(section) '.';
+  display: inline-block;
+  vertical-align: top;
+  font-size: inherit;
+  color: inherit;
+  margin-right: 5px;
+}
+.travel_list li .txt_box p {
+  font-size: 20px;
+  line-height: 1.85;
+  font-weight: 300;
+  color: #666;
+}
+.travel_list li .txt_box .cont {
+  margin-top: 1.65em;
+}
+.travel_list li .txt_box .info {
+  margin-top: 1.5em;
+}
+.travel_list li:nth-of-type(odd) .bg {
+  bottom: -35px;
+  right: -35px;
+}
+.travel_list li:nth-of-type(even) {
+  flex-direction: row-reverse;
+}
+.travel_list li:nth-of-type(even) .txt_box {
+  padding-left: 0;
+  padding-right: 130px;
+}
+.travel_list li:nth-of-type(even) .bg {
+  width: 358px;
+  height: 303px;
+  top: 76px;
+  right: -58px;
+}
+
+/* traffic (오시는길) */
+.sub_traffic .visual .ico {
+  width: 302px;
+  height: 223px;
+  bottom: -70px;
+}
+.sub_traffic .sub_title {
+  padding-top: 150px;
+}
+.location_info {
+  padding-top: 16px;
+}
+.location_info li {
+  font-size: 0;
+  padding: 45px 0 43px;
+  display: flex;
+}
+.location_info li + li {
+  border-top: 1px solid #d9e2e0;
+}
+.location_info li .ico {
+  width: 103px;
+  background-position: 50%;
+  background-repeat: no-repeat;
+}
+.location_info li .txt {
+  box-sizing: border-box;
+  padding-left: 23px;
+  width: calc(100% - 103px);
+  word-break: keep-all;
+}
+.location_info li .txt strong {
+  display: block;
+  font-size: 17px;
+  color: #111;
+  line-height: 1;
+}
+.location_info li .txt p {
+  font-size: 16px;
+  line-height: 1.875;
+  color: #666;
+}
+
+@media only screen and (max-width: 1750px) {
+  .travel_list .ico02 {
+    left: inherit;
+    right: -5%;
+  }
+}
+@media only screen and (max-width: 1550px) {
+  .travel_list .ico01 {
+    right: 10px;
+  }
+  .travel_list .ico02 {
+    right: 10px;
+    top: 45%;
+    width: 184px;
+    height: 200px;
+  }
+  .travel_list li:nth-of-type(even) .bg {
+    right: -20px;
+  }
+}
+@media only screen and (max-width: 1380px) {
+  .travel_list li .img_box .bg {
+    width: 305px;
+    height: 239px;
+  }
+  .travel_list li .txt_box {
+    padding-left: 100px;
+  }
+  .travel_list li:nth-of-type(odd) .bg {
+    right: -25px;
+    bottom: -15px;
+  }
+  .travel_list li:nth-of-type(even) .bg {
+    width: 240px;
+    height: 240px;
+    top: 30px;
+  }
+  .travel_list li:nth-of-type(even) .txt_box {
+    padding-right: 100px;
+  }
+}
+@media only screen and (max-width: 1280px) {
+  .sub_reserve .visual .ico {
+    width: 164px;
+    height: 174px;
+    bottom: -50px;
+  }
+  .sub_travel .visual .ico {
+    width: 216px;
+    height: 188px;
+    bottom: -20px;
+  }
+  .sub_traffic .visual .ico {
+    width: 206px;
+    height: 152px;
+    bottom: -35px;
+  }
+}
+@media only screen and (max-width: 1200px) {
+  .sub_reserve .sub_title {
+    padding-top: 120px;
+  }
+  .sub_travel .sub_title {
+    padding-top: 120px;
+  }
+  .sub_traffic .sub_title {
+    padding-top: 120px;
+  }
+  .travel_list .ico01 {
+    width: 120px;
+    height: 125px;
+    top: -40px;
+  }
+  .travel_list .ico02 {
+    width: 154px;
+    height: 166px;
+  }
+  .travel_list li .txt_box {
+    padding-left: 80px;
+  }
+  .travel_list li .txt_box h4 {
+    font-size: 20px;
+  }
+  .travel_list li .txt_box p {
+    font-size: 18px;
+  }
+  .travel_list li:nth-of-type(even) .txt_box {
+    padding-right: 80px;
+  }
+}
+@media only screen and (max-width: 1023px) {
+  .sub_reserve .sub_title {
+    padding-top: 100px;
+  }
+  .sub_reserve .visual .ico {
+    width: 124px;
+    height: 134px;
+  }
+  .reserve_info h3 {
+    font-size: 20px;
+  }
+  .reserve_info dd {
+    font-size: 16px;
+  }
+  .sub_travel .visual .ico {
+    width: 156px;
+    height: 136px;
+    bottom: -20px;
+  }
+  .sub_travel .sub_title {
+    padding-top: 100px;
+  }
+  .travel_list .ico01 {
+    display: none;
+  }
+  .travel_list .ico02 {
+    display: none;
+  }
+  .travel_list li .txt_box {
+    padding-left: 60px;
+  }
+  .travel_list li:nth-of-type(even) .img_box {
+    padding-right: 15px;
+    width: calc(43% + 15px);
+  }
+  .travel_list li:nth-of-type(even) .txt_box {
+    padding-right: 60px;
+  }
+  .sub_traffic .visual .ico {
+    width: 166px;
+    height: 122px;
+  }
+  .sub_traffic .sub_title {
+    padding-top: 100px;
+  }
+  .location_info {
+    padding-top: 12px;
+  }
+  .location_info li {
+    padding: 30px 0;
+  }
+  .location_info li .ico {
+    width: 80px;
+    background-size: auto 30px;
+  }
+  .location_info li .txt {
+    padding-left: 20px;
+    width: calc(100% - 80px);
+  }
+  .location_info li .txt strong {
+    font-size: 16px;
+  }
+  .location_info li .txt p {
+    font-size: 15px;
+  }
+}
+@media only screen and (max-width: 860px) {
+  .sub_reserve .sub_title {
+    padding-top: 60px;
+  }
+  .sub_reserve .visual .ico {
+    width: 94px;
+    height: 100px;
+    bottom: -30px;
+  }
+  .reserve_info dd {
+    margin-top: 1.8em;
+  }
+  .reserve_info dd + dt {
+    margin-top: 2em;
+  }
+  .sub_travel .visual .ico {
+    width: 106px;
+    height: 96px;
+  }
+  .sub_travel .sub_title {
+    padding-top: 60px;
+  }
+  .travel_list li .txt_box h4 {
+    font-size: 18px;
+  }
+  .travel_list li .txt_box p {
+    font-size: 16px;
+  }
+  .travel_list li .img_box .bg {
+    width: 255px;
+    height: 199px;
+  }
+  .travel_list li:nth-of-type(odd) .bg {
+    right: -15px;
+    bottom: -5px;
+  }
+  .travel_list li:nth-of-type(even) .bg {
+    width: 218px;
+    height: 210px;
+    right: 0;
+  }
+  .sub_traffic .visual .ico {
+    width: 126px;
+    height: 92px;
+  }
+  .sub_traffic .sub_title {
+    padding-top: 60px;
+  }
+}
+@media only screen and (max-width: 640px) {
+  .sub_reserve .visual .ico {
+    width: 74px;
+    height: 77px;
+    bottom: -20px;
+  }
+  .sub_reserve .sub_title {
+    padding-top: 38px;
+  }
+  .reserve_info h3 {
+    font-size: 12.5px;
+    margin-top: 2.64em;
+    margin-bottom: 1.44em;
+  }
+  .reserve_info dd {
+    font-size: 15px;
+  }
+  .sub_travel .visual .ico {
+    width: 86px;
+    height: 76px;
+    bottom: -15px;
+  }
+  .sub_travel .sub_title {
+    padding-top: 38px;
+  }
+  .travel_list li {
+    display: block;
+  }
+  .travel_list li + li {
+    padding-top: 40px;
+  }
+  .travel_list li .img_box {
+    width: 100%;
+  }
+  .travel_list li .img_box .bg {
+    width: 260px;
+    height: 260px;
+    right: 0;
+  }
+  .travel_list li .txt_box {
+    padding-left: 0;
+    padding-top: 45px;
+    width: 100%;
+  }
+  .travel_list li:nth-of-type(odd) .bg {
+    bottom: -15px;
+    right: 5px;
+  }
+  .travel_list li:nth-of-type(even) .img_box {
+    width: 100%;
+  }
+  .travel_list li:nth-of-type(even) .txt_box {
+    width: 100%;
+    padding-right: 0;
+  }
+  .sub_traffic .visual .ico {
+    width: 113px;
+    height: 85px;
+  }
+  .sub_traffic .sub_title {
+    padding-top: 38px;
+  }
+  .location_info {
+    padding-top: 10px;
+  }
+  .location_info li {
+    padding: 26px 0 22px;
+  }
+  .location_info li .ico {
+    width: 61px;
+    background-size: auto 25px;
+  }
+  .location_info li .txt {
+    padding-left: 12px;
+    width: calc(100% - 60px);
+  }
+  .location_info li .txt strong {
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+  .location_info li .txt p {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+}
+@media only screen and (max-width: 479px) {
+  .reserve_info dd {
+    font-size: 14px;
+    margin-top: 1.42em;
+    line-height: 1.25;
+  }
+  .reserve_info dd + dt {
+    margin-top: 1.28em;
+  }
+  .travel_list li + li {
+    padding-top: 23px;
+  }
+  .travel_list li .img_box .bg {
+    width: 210px;
+    height: 200px;
+    right: 0;
+  }
+  .travel_list li .txt_box h4 {
+    font-size: 15px;
+  }
+  .travel_list li .txt_box p {
+    font-size: 14px;
+    line-height: 1.21;
+  }
+  .travel_list li .txt_box .cont {
+    margin-top: 1.07em;
+  }
+  .travel_list li .txt_box .info {
+    margin-top: 1.25em;
+  }
+  .travel_list li:nth-of-type(even) .bg {
+    top: 20px;
+  }
+  .location_info {
+    padding-top: 6px;
+  }
+  .location_info li .ico {
+    background-size: auto 21.5px;
+  }
+  .location_info li .txt {
+    padding-left: 12px;
+  }
+  .location_info li .txt strong {
+    font-size: 14px;
+  }
+  .location_info li .txt p {
+    font-size: 14px;
+  }
+}
+
+/* 카카오 지도 — 원본은 다음 「지도 퍼가기」 위젯(`root_daum_roughmap`)이라
+   사이트별 key 가 박혀 있다. 템플릿은 좌표로 그리는 Kakao SDK 로 바꿨다.
+   원본 위젯 높이(PC 360 / 1023↓ 400 / 860↓ 300 / 640↓ 263)를 그대로 따른다. */
+.map_wrap .map_inner {
+  position: relative;
+  width: 100%;
+  height: 360px;
+}
+.map_wrap #kakao-map {
+  width: 100%;
+  height: 100%;
+}
+@media only screen and (max-width: 1023px) {
+  .map_wrap .map_inner {
+    height: 400px;
+  }
+}
+@media only screen and (max-width: 860px) {
+  .map_wrap .map_inner {
+    height: 300px;
+  }
+}
+@media only screen and (max-width: 640px) {
+  .map_wrap .map_inner {
+    height: 263px;
+  }
+}
+
+/* ── 예약 버튼 아이콘 (헤더 + 객실상세) ──────────────────
+   ⚠️ 원본은 `<a>` 마다 색이 다른 PNG 를 물렸다 — 헤더 기본은 **빨강**(`ico_hd_reserve.png`
+      `#d80000`), hover 는 흰색, 서브는 검정/흰색. 버튼 색을 `--color-secondary` 에 묶으면서
+      아이콘이 따라가지 않으면 업주가 색을 바꿀 때마다 어긋난다.
+      **CSS mask + `currentColor`** 로 바꿔 한 장의 마스크가 두 상태를 다 처리한다
+      (기본 = secondary / hover = 흰색). 그래서 `*_on.png` 흰색 아이콘은 이 버튼들에서
+      더 이상 쓰이지 않는다.
+   ⚠️ 마스크를 못 쓰는 브라우저에서는 `background-color: currentColor` 가 **색 사각형**으로
+      보이므로 반드시 `@supports` 안에서만 켠다. 밖에는 PNG 폴백을 둔다. */
+@supports (mask-image: url('')) or (-webkit-mask-image: url('')) {
+  .header .btn_reserve a,
+  .table_wrap .btn_wrap .btn_reserve {
+    background-image: none;
+  }
+  .header .btn_reserve a::before,
+  .table_wrap .btn_wrap .btn_reserve::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 24px;
+    transform: translateY(-50%);
+    /* 원본 PNG 는 18×21 이다. 높이만 주고 너비는 비율로 잡는다. */
+    aspect-ratio: 18 / 21;
+    background-color: currentcolor;
+    -webkit-mask: url('../images/common/ico_btn_reserve.png') no-repeat 50% / contain;
+    mask: url('../images/common/ico_btn_reserve.png') no-repeat 50% / contain;
+  }
+  /* 아이콘 높이는 헤더 기준 16px 로 통일했다(원본 서브는 21px). */
+  .header .btn_reserve a::before,
+  .table_wrap .btn_wrap .btn_reserve::before {
+    height: 16px;
+  }
+
+  /* 아이콘 위치는 좌패딩을 따라간다. 크기는 두 버튼 모두 16px 고정이다. */
+  /* 헤더는 좁은 상단 바라 **원본 크기 스텝**을 그대로 쓴다(서브와 반대로 작아진다). */
+  @media only screen and (max-width: 1200px) {
+    .header .btn_reserve a::before {
+      left: 20px;
+      height: 15px;
+    }
+  }
+  @media only screen and (max-width: 1023px) {
+    .table_wrap .btn_wrap .btn_reserve::before {
+      left: 27px;
+    }
+  }
+  @media only screen and (max-width: 640px) {
+    .header .btn_reserve a::before {
+      left: 11px;
+      height: 10px;
+    }
+    .table_wrap .btn_wrap .btn_reserve::before {
+      left: 20px;
+    }
+  }
+}
+
+/*** 템플릿 추가분 ***/
+/* 원본에 없고 템플릿에만 필요한 규칙. 원본 대조 시 이 블록만 빼고 보면 된다. */
+
+/* 로고 3단 폴백 — 원본은 배경이미지 `<a>` 한 장이라 아래 규칙이 통째로 없다.
+   ⚠️ `.logo a` 는 원본에서 font-size:0 이다. 텍스트 폴백은 자기 폰트 크기를 직접 준다. */
+.header .logo a,
+.footer_wrap .ft_logo a {
+  position: relative;
+  display: block;
+  height: 100%;
+}
+.header .logo img,
+.footer_wrap .ft_logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.header .logo .logo_text,
+.footer_wrap .ft_logo .logo_text {
+  display: block;
+  font-family:
+    var(--font-en-main), var(--font-ko-main), var(--font-ko-sub), 'Malgun Gothic', dotum, sans-serif;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+.header .logo .logo_sub,
+.footer_wrap .ft_logo .logo_sub {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* ⚠️ **매퍼가 채우는 `<span data-*>` 는 상속을 되돌려야 한다.**
+   `reset.css` 가 `span` 을 포함한 ~80개 타입 셀렉터에 `color:#333` + 본문 서체를 박는다.
+   타입 셀렉터가 부모 상속을 이기므로, 제목 안에 `<span>` 을 넣으면 제목 서체·굵기·크기를
+   전부 잃고 본문 서체로 렌더된다(실제로 `.sub_title h3` 이 GmarketSans 를 잃었다).
+   값이 들어가는 자리마다 `font: inherit` 으로 되돌린다. */
+.title_box h3 span,
+.sub_title h3 span,
+.about_bnr .txt_box span,
+.special_bnr .txt_box span,
+.table_default td span,
+.table_text span,
+.footer_wrap .info_box .info p span,
+.footer_wrap .tel span {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+/* 상담하기 플로팅 버튼. 원본은 인라인 style 로 박아 두었다(전 템플릿 공통 규격). */
+#talk_custom_button {
+  position: fixed;
+  right: 7px;
+  bottom: 6px;
+  z-index: 999;
+  cursor: pointer;
+}
+#talk_custom_button img {
+  width: 75px;
+  height: 75px;
+}
+/* 상담하기가 빠지면 예약하기(bottom:80px)만 남아 아래가 빈다 — 바닥으로 내린다. */
+html[data-consult='off'] .ft_btn_reserve.on {
+  bottom: 6px;
+}
+
+/* about 블록 반복 간격 — 원본은 `.about_bnr` 가 한 덩어리뿐이라 이 규칙이 없다.
+   템플릿은 `pages.main.about[]` 길이만큼 블록을 반복하므로 사이 여백이 필요하다. */
+.about_bnr + .about_bnr {
+  margin-top: 120px;
+}
+@media only screen and (max-width: 1023px) {
+  .about_bnr + .about_bnr {
+    margin-top: 80px;
+  }
+}
+@media only screen and (max-width: 640px) {
+  .about_bnr + .about_bnr {
+    margin-top: 50px;
+  }
+}
+
+/* main.html 하단 배너 — index 의 `.main_fixed` 를 그대로 쓴다.
+   ⚠️ 원본 view.html 의 배너에는 `a.link`(view.html 로 가는 덮개)가 있지만,
+      main.html 이 그 페이지를 흡수했으므로 자기 자신으로 가는 링크가 되어 뺐다. */

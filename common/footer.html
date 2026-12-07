@@ -1,0 +1,106 @@
+<div class="footer_wrap">
+  <div class="footer inner">
+    <!-- 로고 칸. 헤더와 같은 3단 폴백(이미지 → 숙소명 → placeholder). -->
+    <div class="ft_logo">
+      <a href="./index.html">
+        <img src="data:," alt="" data-logo-image />
+        <span class="logo_text tpl-slot" data-property-name-en></span>
+        <span class="logo_sub" data-property-name></span>
+      </a>
+    </div>
+
+    <div class="info_box">
+      <!-- data-* 속성 : data-footer-rural-stay-mark-wrap (customFields.footer.ruralStayMarks 또는 기존 ruralStayMark 가 있을 때만 노출, 기본 숨김)
+           data-footer-rural-stay-mark : 농어촌민박사업자 이미지 (표시마크 + 신고번호, alt = description) -->
+      <div class="ft_rural_stay_mark_wrap" data-footer-rural-stay-mark-wrap style="display: none">
+        <img class="ft_rural_stay_mark" src="" alt="농어촌민박사업자" data-footer-rural-stay-mark />
+        <img class="ft_rural_stay_mark" src="" alt="농어촌민박사업자" data-footer-rural-stay-mark />
+        <img class="ft_rural_stay_mark" src="" alt="농어촌민박사업자" data-footer-rural-stay-mark />
+      </div>
+
+      <!-- 원본(luxjay)은 한 줄에 `펜션명 / 주소 / 대표자 / 사업자번호 / YBS` 를
+           세로 구분선으로 잇는다. YBS 는 알약이 아니라 흰 평문 링크다.
+           값이 없는 항목은 매퍼가 `<p>` 째 숨긴다(CSS 가 `p + p + p:before` 로 구분선을
+           그려서, 빈 `<p>` 를 남기면 구분선만 뜬다). -->
+      <div class="info">
+        <p><span class="tpl-slot" data-footer-property-name></span></p>
+        <p><span class="tpl-slot" data-footer-address></span></p>
+        <p>
+          대표자 :
+          <span class="tpl-slot" data-footer-representative></span>
+        </p>
+        <p>
+          사업자번호 :
+          <span class="tpl-slot" data-footer-business-number></span>
+        </p>
+        <!-- data-* : data-ybs-button (property.ybsId / 없으면 p 째 숨김) -->
+        <p data-ybs-wrap>
+          <a class="tpl-slot" href="#!" target="_blank" data-ybs-button>YBS</a>
+        </p>
+      </div>
+
+      <!-- ⚠️ luxjay 전용 블록이다(gioia 에는 `.calendar` 가 없고 두 항목 모두 `.info` 안
+           알약이다). 사용자 지시로 **luxjay UI** 를 따른다 — 실시간 달력은 흰 평문 링크,
+           개인정보처리방침만 흰 알약(`.privacy`)이다. -->
+      <div class="calendar">
+        <!-- 백오피스 실시간 달력 링크. 값이 없으면 구분선까지 숨긴다. -->
+        <span data-calendar-wrap style="display: none">
+          <a href="#" target="_blank" rel="noopener noreferrer" data-calendar-link>실시간 달력</a>
+          <span class="bar">|</span>
+        </span>
+        <a
+          href="http://design.trip11.net/privacy/privacy_policy.html"
+          class="privacy"
+          target="_blank"
+        >
+          개인정보처리방침
+        </a>
+      </div>
+
+      <div class="copyright">
+        <p class="copy">
+          <a href="http://trip11.kr/" target="_blank" data-copyright="COPYRIGHT©{provider}. ALL RIGHTS RESERVED.">
+            COPYRIGHT©(주)트립일레븐. ALL RIGHTS RESERVED.
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- 전화번호. 아이콘은 원본과 같이 인라인 배경으로 둔다. -->
+    <!-- prettier-ignore -->
+    <div class="tel" style="background:url('images/common/ico_call.png') no-repeat 0 0;background-size:auto 100%;"><a class="tpl-slot" href="tel:" data-footer-phone-link>T.<span data-footer-phone></span></a></div>
+  </div>
+
+  <!-- 푸터 배경. PC/모바일 두 장을 겹쳐 두고 640px 이하에서 `.for_m` 만 남긴다. -->
+  <div class="ft_bg">
+    <!-- prettier-ignore -->
+    <div class="bg" style="background:url('images/common/footer_bg.png') no-repeat 50% 100%;background-size:cover;"></div>
+    <!-- prettier-ignore -->
+    <div class="bg for_m" style="background:url('images/common/ft_bg_m.png') no-repeat 50% 100%;background-size:100% auto;"></div>
+  </div>
+</div>
+
+<!-- 우측 하단 플로팅 버튼 2개. 상담하기(아래) + 예약하기(위) 순으로 쌓인다.
+     예약하기는 `for_m` 이라 모바일에서만 뜨고, 상담하기는 총판A + tripPropertyId 가
+     있을 때 전 화면폭에서 뜬다 (header-footer-mapper.mapConsult). -->
+
+<!-- data-* : data-consult-button (property.tripPropertyId + partnerType)
+     상담 URL 은 `https://www.bookingplay.co.kr/api/cti_eicn/kakao_happy_talk?tid={tripPropertyId}` -->
+<div id="talk_custom_button" data-consult-wrap>
+  <a title="상담하기" href="#!" target="_blank" data-consult-button>
+    <img src="images/common/consult.png" alt="상담하기" />
+  </a>
+</div>
+
+<!-- data-* : data-booking-link (property.realtimeBookingId) -->
+<div class="ft_btn_reserve for_m on">
+  <a title="예약하기" href="#!" target="_blank" data-booking-link>
+    <img src="images/common/talk.png" alt="예약하기" />
+  </a>
+</div>
+
+<!-- 페이지 바탕 그라데이션. 원본은 `#wrap` 맨 끝에 두고 z-index:-1 로 깐다. -->
+<div class="body_bg">
+  <!-- prettier-ignore -->
+  <div class="bg" style="background:url('images/common/body_bg.png') no-repeat 50% 100% var(--color-primary);background-size:100% auto;"></div>
+</div>
