@@ -281,7 +281,7 @@ signature 의 문구는 `.main_room` 이 쓰고 영상만 여기로 온다(KIDS1
 | `data-index-landscape-section`     | 제목·설명 둘 다 없으면 섹션째 숨김       | —                                                      |
 | `data-index-special-title`         | `closing.title`                          | `Special Preview`                                      |
 | `data-index-special-description`   | `closing.description`                    | 없음                                                   |
-| `data-index-special-list`          | `special_card:N` 마커가 있는 시설 (N 순) | 마커 없으면 `facilities[]` 앞 3개 · 없으면 섹션째 숨김 |
+| `data-index-special-list`          | `special_card:N` 마커가 있는 시설 (N 순) | 마커 없으면 `facilities[]` 앞 3개 · 마커 시설이 3개 미만이면 남은 칸을 displayOrder 순 시설로 채움 · 시설 없으면 섹션째 숨김 |
 | `data-index-special-image`         | `closing.images[0]`                      | 첫 시설 사진 → placeholder                             |
 
 ⚠️ **부대시설 카드는 `closing.images` 가 아니라 `property.facilities[]` 에서 온다.**
@@ -322,9 +322,9 @@ signature 의 문구는 `.main_room` 이 쓰고 영상만 여기로 온다(KIDS1
 | --- | ------------------------- | ------------------------------ | -------------------------------------------------------------------------------------- |
 | 1   | `.sub_wide_visual.visual` | 외경 슬라이더 + 히어로 문구    | 사진 `hero.images` / **문구 하드코딩**                                                 |
 | 2   | `.sub_title`              | `About Pension` / 한 줄 설명   | `hero.title` / `hero.description`                                                      |
-| 3   | `.about_bnr` × N          | dt(제목) + dd(본문) + 사진 2장 | `about[]` **길이만큼 반복**                                                            |
-| 4   | `.sub_title`              | `Landscape` / 한 줄 설명       | **하드코딩**                                                                           |
-| 5   | `.view_bnr`               | 원형 사진 4장                  | `view_card:N` 마커 → `property.images[0].exterior`                                     |
+| 3   | `.about_bnr` × N          | dt(제목) + dd(본문) + 사진 최대 4장(2열) | `about[]` **길이만큼 반복** (2번째 블록 `about[1]` 은 빼고 4·5번으로 보낸다)                  |
+| 4   | `.sub_title`              | `Landscape` / 한 줄 설명       | Landscape 블록 `title` / `description` → 없으면 **하드코딩**                          |
+| 5   | `.view_bnr`               | 원형 사진 4장                  | Landscape 블록 `images` → `view_card:N` 마커 → `property.images[0].exterior`          |
 | 6   | `.main_fixed`             | 하단 고정 배너                 | 제목 `{nameEn} Landscape` / 사진 `view_banner` 마커 → `exterior` / 아랫줄 **하드코딩** |
 
 | `data-*`                 | 소스                             | 폴백                                            |
@@ -333,9 +333,17 @@ signature 의 문구는 `.main_room` 이 쓰고 영상만 여기로 온다(KIDS1
 | `data-main-title`        | `hero.title`                     | `About Pension`                                 |
 | `data-main-description`  | `hero.description`               | 없음 (비면 줄째 숨김)                           |
 | `data-main-about-list`   | `about[]`                        | 전부 비면 영역째 숨김                           |
-| `data-main-view-list`    | `view_card:0~3` 마커 사본        | exterior 앞 4장 → placeholder 4칸               |
+| `data-main-view-title`   | Landscape 블록 `title`           | `Landscape` (하드코딩)                          |
+| `data-main-view-description` | Landscape 블록 `description` | 하드코딩 문구                                   |
+| `data-main-view-list`    | Landscape 블록 `images` 앞 4장 → `view_card:0~3` 마커 사본 (4개 미만이면 같은 외경 묶음으로 채움) | exterior 앞 4장 → placeholder 4칸 |
 | `data-main-banner-title` | `property.nameEn` + ` Landscape` | 숙소명 → `Landscape`                            |
 | `data-main-banner-bg`    | `view_banner` 마커 사본          | `exterior[4]` → `exterior[0]` → placeholder     |
+
+**Landscape 블록 (2026-12-08):** 소개 2번째 블록 `about[1]` 이다. 제목과 상관없이 `.about_bnr` 로 그리지 않고
+외경 영역(4·5번)에 제목 · 문구 · 원형 사진 4장으로 보낸다. 3번째 이후 블록은 다시 `.about_bnr` 로 그린다.
+크롤러는 `about[1]` 에 제목 `Landscape` + 원본 view.html `.sub_title` 문구 + `.view_bnr` 4장을 넣는다.
+처음엔 제목이 Landscape 인 블록만 골랐지만(7a9c548), 「2번째 블록 = Landscape」 요청에 맞춰 위치 기준으로 바꿨다.
+그래서 12-08 이전 임포트분(`about[1]` 이 글 블록)도 사이트를 배포하면 그 블록이 외경 영역으로 옮겨 간다.
 
 ⚠️ **히어로 문구는 매핑하지 않는다.** `About` / `사랑하는 반려견을 위해 준비된 특별한 공간에
 오신것을 환영합니다.` 는 원본 장식 문구라 마크업에 하드코딩했다(사용자 결정).
@@ -347,7 +355,7 @@ signature 의 문구는 `.main_room` 이 쓰고 영상만 여기로 온다(KIDS1
 `.visual_control`(정지·재생 + 분수 페이지네이션)은 없다 — index 와 다른 점이다.
 
 ⚠️ **`.about_bnr` 는 원본이 한 덩어리다**(`dl` 안에 dt/dd 2쌍 + `ul.img_box` 사진 4장).
-템플릿은 「제목 + 본문 + 사진 2장」을 한 블록으로 보고 `about[]` 길이만큼 `.about_bnr` 를
+템플릿은 「제목 + 본문 + 사진 최대 4장(2열 × 2줄)」을 한 블록으로 보고 `about[]` 길이만큼 `.about_bnr` 를
 반복 생성한다. 블록 간 여백(`.about_bnr + .about_bnr`)은 원본에 없는 템플릿 추가분이다.
 
 ⚠️ **`.ico01`(장식 강아지)은 첫 블록에만 붙인다.** 원본에 `.about_bnr` 가 하나뿐이라
@@ -549,7 +557,7 @@ Room Preview(미리보기) 카드는 그룹과 무관하게 **항상 전체 객�
 | `data-facility-info-title`   | `about.title`                               | `Information`                                                    |
 | `data-facility-info-text`    | 설명(`about.description` → `facilities[i].description`) + 한 줄 + 이용안내(`usageGuide`, 블록정보) | 같은 글이면 한 번만 |
 | `data-facility-main-image`   | `about.images[0]`                           | `special_gallery:0` 마커 → 시설 사진 첫 장                       |
-| `data-facility-sub-images`   | `about.images[1~2]`                         | `special_gallery:1~2` 마커 → 시설 사진 2·3번째 (없으면 블록 숨김) |
+| `data-facility-sub-images`   | `about.images[1~2]`                         | `special_gallery:1~2` 마커 (3개 미만이면 남은 시설 사진으로 채움) → 시설 사진 2·3번째 (없으면 블록 숨김) |
 
 ⚠️ **`.special_bnr` 두 블록은 좌우 반전이다.** `+ .special_bnr` 선택자로 갈린다 —
 1번은 사진(43.4%) 왼쪽 + 글 오른쪽, 2번은 글 왼쪽 + 사진 2장(49.6%) 오른쪽.
