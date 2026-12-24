@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "1.1.0",
-    "generatedAt": "2026-12-07T08:39:23.182595445Z",
+    "version": "1.2.0",
+    "generatedAt": "2026-12-24T02:32:23.705439323Z",
     "templateType": "trip_pet",
     "propertyId": "1abd8d44-5816-48fb-9a2a-7cd51229358b",
     "homepageId": "01a24ef9-aa4e-7bc6-9ae2-da01f85e609c"
@@ -3066,7 +3066,30 @@
         }
       },
       "popup": {
-        "popups": [ ]
+        "popups": [
+          {
+            "id": "cc78f5cf-7d52-4a23-b656-3fceab0efb42",
+            "link": "",
+            "title": "",
+            "images": [
+              {
+                "id": "01a2a5e4-72c1-738f-b16e-c9525593f03d",
+                "url": "https://jlnjajtcnyqupfaqjerz.supabase.co/storage/v1/object/public/app-images/homepage/01a24ef9-aa4e-7bc6-9ae2-da01f85e609c/popup/1798079541537-byyog20vti.jpg",
+                "sortOrder": 0,
+                "description": "",
+                "isSelected": true,
+                "blockId": "cc78f5cf-7d52-4a23-b656-3fceab0efb42"
+              }
+            ],
+            "slider": false,
+            "videos": [ ],
+            "enabled": true,
+            "endDate": null,
+            "sortOrder": 0,
+            "startDate": null,
+            "description": ""
+          }
+        ]
       },
       "theme": {
         "font": {
