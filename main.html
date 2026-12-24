@@ -106,18 +106,20 @@
 
             <!-- ── 소개 블록 반복 ─────────────────────────
                  data-* : data-main-about-list (pages.main.sections[0].about[] 길이만큼
-                 `.about_bnr.inner` 를 생성한다. 블록 하나 = dt(제목) + dd(본문) + 사진 2장) -->
+                 `.about_bnr.inner` 를 생성한다. 블록 하나 = dt(제목) + dd(본문) + 사진 최대 4장, 2열) -->
             <div data-main-about-list></div>
 
             <!-- ── 외경 제목 (원본 view.html `.sub_title`) ──
-                 원본 장식 문구라 하드코딩한다. -->
+                 data-* : data-main-view-title / data-main-view-description
+                   소개 2번째 블록(about[1])의 제목 · 본문 (제목과 상관없이). 그 블록이 없거나 본문이
+                   비면 아래 하드코딩 문구가 그대로 남는다 (2026-12-08). -->
             <div class="sub_title">
               <h3>
-                Landscape
+                <span data-main-view-title>Landscape</span>
                 <!-- prettier-ignore -->
                 <div class="ico01" style="background:url('images/common/ico_title02.png') no-repeat 100% 100%;background-size:cover;"></div>
               </h3>
-              <p class="sub_txt">
+              <p class="sub_txt" data-main-view-description>
                 사랑하는 반려견과 함께하는 여행
                 <br class="for_m" />
                 즐거운 추억을 만들어보세요.
@@ -128,7 +130,7 @@
                  ⚠️ 4칸 고정 레이아웃이다 (`width:calc(25% - 16.5px)` + `li + li {margin-left:22px}`).
                     `.ico01~03` 은 `position:absolute` 라 `.inner`(position:relative)가 있어야 한다. -->
             <div class="view_bnr inner">
-              <!-- data-* : data-main-view-list (property.images[0].exterior 앞 4장) -->
+              <!-- data-* : data-main-view-list (소개 2번째 블록 사진 4장, 없으면 외경 view_card 마커 → 외경 앞 4장) -->
               <ul data-main-view-list></ul>
               <!-- prettier-ignore -->
               <div class="ico01" style="background:url('images/common/ico_title01.png') no-repeat 100% 100%;background-size:cover;"></div>

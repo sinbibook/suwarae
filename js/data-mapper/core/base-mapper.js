@@ -232,6 +232,44 @@
     return this.pickMarkedPhotos(flat, mark);
   };
 
+  // getMarkedExterior 가 마커를 찾은 그 외경 묶음 전체(선택된 사진). 마커가 없으면 빈 배열.
+  // 원본이 고른 칸이 모자랄 때 같은 묶음(= 원본 사이트에서 온 사진)에서 채우려고 쓴다.
+  // 숙소관리 외경(적재형)은 부킹플레이 사진일 수 있어 마커가 없는 한 섞지 않는다.
+  BaseDataMapper.prototype.getMarkedExteriorSet = function (mark) {
+    var loaded = this.getPropertyImageSet().exterior || [];
+    if (this.pickMarkedPhotos(loaded, mark).length) return this.getSelectedImages(loaded);
+    var flat = ((this.getCustomFields().property || {}).images || []).filter(function (img) {
+      return img && img.category === 'property_exterior';
+    });
+    if (this.pickMarkedPhotos(flat, mark).length) return this.getSelectedImages(flat);
+    return [];
+  };
+
+  // picked 다음에 pool 을 이어 붙여 count 장까지 채운다. 같은 URL 은 한 번만.
+  // pool 은 마커 없는 사진을 먼저, 다른 칸의 마커 사본을 나중에 쓴다.
+  // 직원이 사진을 정리하면서 마커 사본을 지우면 원본이 고른 칸이 줄어든다 — 그 빈칸을 메운다.
+  BaseDataMapper.prototype.fillPhotos = function (picked, pool, count) {
+    var self = this;
+    var seen = {};
+    var out = [];
+    var add = function (img) {
+      if (out.length >= count || !img || !img.url || seen[img.url]) return;
+      seen[img.url] = true;
+      out.push(img);
+    };
+    (picked || []).forEach(add);
+    var rest = (pool || []).filter(function (img) {
+      return img && img.url;
+    });
+    rest
+      .filter(function (img) {
+        return !self.isMarkedPhoto(img);
+      })
+      .forEach(add);
+    rest.forEach(add);
+    return out;
+  };
+
   // isSelected + sortOrder 순. isSelected 가 하나도 없으면 카테고리 전체를 폴백으로 쓴다.
   // 원본이 고른 컷의 마커 사본은 뺀다 (getMarkedExterior 로만 읽는다).
   BaseDataMapper.prototype.getPropertyImagesByCategory = function (category) {

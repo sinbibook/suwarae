@@ -188,9 +188,13 @@
   //    마커 사본(special_gallery:N) → 시설 사진 순서로 떨어진다.
   FacilityMapper.prototype.bodyImages = function (facility) {
     var picks = this.blockImages(this.getSection(facility).about);
-    if (!picks.length)
-      picks = this.pickMarkedPhotos((facility && facility.images) || [], 'special_gallery');
-    return picks.length ? picks : this.facilityImages(facility);
+    if (picks.length) return picks;
+    // 원본 3칸 마커가 3개가 안 되면(편의 및 주변 시설처럼 원본 칸이 비었거나 직원이 사진을 바꾼 경우)
+    // 남은 시설 사진으로 3칸을 채운다 — 아래 작은 원이 1개만 나오지 않게 (baileypoolvilla 2026-12-08).
+    var images = (facility && facility.images) || [];
+    picks = this.pickMarkedPhotos(images, 'special_gallery');
+    if (picks.length) return this.fillPhotos(picks, this.getSelectedImages(images), 1 + SUB_IMAGE_COUNT);
+    return this.facilityImages(facility);
   };
 
   // MAPPER: about → 첫 번째 `.special_bnr` (Information)

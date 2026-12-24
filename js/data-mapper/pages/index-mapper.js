@@ -27,7 +27,7 @@
     var section = landingPage && landingPage.sections && landingPage.sections[0];
     if (!section || section.enabled !== true) return false;
 
-    return !isFromSameSite() && !isFromLinkedProperty(section);
+    return !isFromSameSite() && !isFromAdminPreview() && !isFromLinkedProperty(section);
   }
 
   function getReferrerUrl() {
@@ -41,6 +41,13 @@
   function isFromSameSite() {
     var ref = getReferrerUrl();
     return !!ref && ref.origin === window.location.origin;
+  }
+
+  // 어드민 미리보기 사이트(템플릿 미리보기)의 랜딩 카드를 눌러 온 경우.
+  // 미리보기에서도 카드는 실제 사이트 랜딩처럼 그 숙소 홈으로 가야 하므로 랜딩을 건너뛴다.
+  function isFromAdminPreview() {
+    var ref = getReferrerUrl();
+    return !!ref && normalizeHost(ref.host) === 'sinbibook.github.io';
   }
 
   // 크로스 도메인 referrer 는 브라우저 기본 정책상 origin 만 오므로 호스트로만 비교한다 (www. 유무는 무시).
@@ -351,6 +358,7 @@
   // ⚠️ 카드는 원본이 고른 시설(사진에 special_card:N 마커 사본이 있는 시설)이 1순위다 —
   //    순서는 N(원본 카드 칸)이다. 원본 카드 순서는 SPECIAL 메뉴(displayOrder) 순서와 다르다.
   //    마커가 하나도 없으면 `facilities[]` 앞 3개다.
+  //    마커 시설이 3개 미만이면 빈 칸을 displayOrder 순 나머지 시설로 채운다(KIDS3 79223a5 와 같다).
   //    시설을 하나도 등록하지 않으면 섹션째 숨긴다 —
   //    헤더 SPECIAL 메뉴도 같은 조건으로 사라진다(header-footer-mapper.mapSpecialMenu).
   IndexMapper.prototype.mapSpecial = function () {
@@ -368,7 +376,13 @@
       .sort(function (a, b) {
         return cardSlot(a) - cardSlot(b);
       });
-    var facilities = (picked.length ? picked : all).slice(0, SPECIAL_CARD_COUNT);
+    // 마커 시설이 3개가 안 되면(직원이 카드 시설을 지우거나 합치고 사진을 새로 올린 경우 —
+    // gioiapoolvilla 2026-12-07 '반려견 개별 운동장' 을 부대시설에 합침 → 2칸만 남음)
+    // 나머지 칸은 displayOrder 순 다른 시설로 채운다.
+    var rest = all.filter(function (facility) {
+      return picked.indexOf(facility) === -1;
+    });
+    var facilities = picked.concat(rest).slice(0, SPECIAL_CARD_COUNT);
 
     document.querySelectorAll('[data-index-special-section]').forEach(function (el) {
       el.style.display = facilities.length ? '' : 'none';
@@ -449,7 +463,7 @@
   //   iframe(어드민 프리뷰)·내부 이동은 JSON 을 읽기 전에 바로 건너뛴다 (어차피 랜딩으로 안 보낸다).
   (function earlyLandingGate() {
     if (window.top !== window.self) return;
-    if (isFromSameSite()) return;
+    if (isFromSameSite() || isFromAdminPreview()) return;
 
     var reveal = window.__tplReveal;
     var decided = false;
